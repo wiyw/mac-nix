@@ -112,7 +112,6 @@
   },
   "login_items": {
     "/Applications/Google Drive.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
-    "/Applications/AudioPriorityBar.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/Spacify.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/Glimmik.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/OrbStack.app": "manual: kept by macOS; scripts/login-items.sh recreates it",

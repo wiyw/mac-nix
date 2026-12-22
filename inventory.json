@@ -91,7 +91,6 @@
     "appleblox",
     "artcraft",
     "audacity",
-    "audio-priority-bar",
     "blackhole-2ch",
     "brave-browser",
     "font-fira-code-nerd-font",
@@ -174,7 +173,6 @@
     "Armbian Imager",
     "ArtCraft",
     "Audacity 4",
-    "AudioPriorityBar",
     "Band",
     "Blackmagic Proxy Generator Lite",
     "Blackmagic RAW",
@@ -343,7 +341,6 @@
   "login_items": [
     "/Users/greyson/Applications/Home Manager Apps/AeroSpace.app",
     "/Applications/Google Drive.app",
-    "/Applications/AudioPriorityBar.app",
     "/Applications/Spacify.app",
     "/Applications/Glimmik.app",
     "/Applications/OrbStack.app",

@@ -6,7 +6,6 @@ set -euo pipefail
 
 items=(
   "/Applications/Google Drive.app"
-  "/Applications/AudioPriorityBar.app"
   "/Applications/Spacify.app"
   "/Applications/Glimmik.app"
   "/Applications/OrbStack.app"

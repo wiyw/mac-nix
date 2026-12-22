@@ -63,7 +63,6 @@
       "appleblox"
       "artcraft"
       "audacity"
-      "audio-priority-bar"
       "blackhole-2ch"
       "brave-browser"
       "font-fira-code-nerd-font"

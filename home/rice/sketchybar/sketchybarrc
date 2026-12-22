@@ -201,6 +201,56 @@ sketchybar --add item twinkle right \
     update_freq=1 \
     script="$CONFIG_DIR/plugins/twinkle.sh"
 
+# All hidden native items - access them from here
+sketchybar --add item all right \
+  --set all label="ALL" \
+    icon.drawing=off \
+    label.font="Silkscreen:Regular:11.0" \
+    label.color="$PURPLE" \
+    padding_left=8 \
+    padding_right=8 \
+    background.drawing=off \
+    popup.background.color="$BG_DARK" \
+    popup.background.corner_radius=8 \
+    popup.background.border_width=1 \
+    popup.background.border_color="$BAR_BORDER" \
+    popup.y_offset=6 \
+    popup.align=right \
+    popup.drawing=off \
+    click_script="sketchybar --set all popup.drawing=toggle" \
+    script="$CONFIG_DIR/plugins/popup_close.sh" \
+  --subscribe all front_app_switched
+
+all_row() {
+  # $1 id, $2 label, $3 action
+  sketchybar --add item "all_$1" popup.all \
+    --set "all_$1" \
+      icon.drawing=off \
+      label="$2" \
+      label.font="Silkscreen:Regular:11.0" \
+      label.color="$FG" \
+      label.padding_left=12 \
+      label.padding_right=12 \
+      width=200 \
+      background.height=26 \
+      background.drawing=off \
+      click_script="$3; sketchybar --set all popup.drawing=off"
+}
+
+all_row wifi "Wi-Fi" "open 'x-apple.systempreferences:com.apple.wifi-settings-extension'"
+all_row bluetooth "Bluetooth" "open 'x-apple.systempreferences:com.apple.BluetoothSettings'"
+all_row sound "Sound" "open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'"
+all_row battery "Battery" "open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'"
+all_row display "Display / Mirroring" "open 'x-apple.systempreferences:com.apple.Displays-Settings.extension'"
+all_row focus "Focus" "open 'x-apple.systempreferences:com.apple.Focus-Settings.extension'"
+all_row spotlight "Spotlight" "open 'x-apple.systempreferences:com.apple.Spotlight-Settings.extension'"
+all_row siri "Siri" "open 'x-apple.systempreferences:com.apple.Siri-Settings.extension'"
+all_row users "Users & Login" "open 'x-apple.systempreferences:'"
+all_row controlcenter "Control Center" "open 'x-apple.systempreferences:com.apple.ControlCenter-Settings.extension'"
+all_row nowplaying "Now Playing" "open -a Music"
+all_row airdrop "AirDrop" "open -a Finder"
+
+
 # --- control panel ---------------------------------------------------------
 MENU="$CONFIG_DIR/plugins/ctrl_menu.sh"
 
