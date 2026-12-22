@@ -19,6 +19,8 @@
     "Library/Application Support/Übersicht/widgets/space".source = ./rice/uebersicht/widgets/space;
     "Library/Application Support/Übersicht/widgets/hud".source = ./rice/uebersicht/widgets/hud;
     "Library/Application Support/Übersicht/widgets/calendar".source = ./rice/uebersicht/widgets/calendar;
+    "Library/Application Support/Übersicht/widgets/weather".source = ./rice/uebersicht/widgets/weather;
+    "Library/Application Support/Übersicht/widgets/music".source = ./rice/uebersicht/widgets/music;
 
     # Theme file only - enabling it is a one-time in-app toggle.
     "Library/Application Support/vesktop/themes/tokyo-night.theme.css".source = ./rice/vesktop/tokyo-night.theme.css;
