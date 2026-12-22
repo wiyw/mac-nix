@@ -12,6 +12,7 @@ import zlib
 SCALE = 5
 W, H = 1470 // SCALE, 956 // SCALE
 OUT = "home/rice/lockscreen/space-lock.png"
+SEED = 11
 
 BG = (0x16, 0x16, 0x1E)
 PURPLE = (0xBB, 0x9A, 0xF7)
@@ -21,7 +22,7 @@ PINK = (0xF7, 0x76, 0x8E)
 YELLOW = (0xE0, 0xAF, 0x68)
 WHITE = (0xC0, 0xCA, 0xF5)
 
-random.seed(11)
+random.seed(SEED)
 
 
 def blend(img, x, y, color, alpha):
@@ -129,4 +130,11 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) > 1:
+        SEED = int(sys.argv[1])
+        random.seed(SEED)
+    if len(sys.argv) > 2:
+        OUT = sys.argv[2]
     main()
