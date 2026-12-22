@@ -110,7 +110,7 @@ launch_row() {
 launch_row Rex "$(printf '\uf120')" "Rex"
 launch_row Zed "$(printf '\uf121')" "Zed"
 launch_row Spotify "$(printf '\uf001')" "Spotify"
-launch_row Brave "$(printf '\uf0ac')" "Brave Browser"
+launch_row Safari "$(printf '\uf0ac')" "/System/Cryptexes/App/System/Applications/Safari.app"
 launch_row Vesktop "$(printf '\uf0e6')" "Vesktop"
 launch_row Xcode "$(printf '\uf0ad')" "Xcode"
 launch_row Monitor "$(printf '\uf201')" "Activity Monitor"
