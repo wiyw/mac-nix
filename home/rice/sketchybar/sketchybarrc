@@ -85,7 +85,9 @@ sketchybar --add item control right \
     popup.y_offset=6 \
     popup.align=right \
     popup.drawing=off \
-    click_script="$CONFIG_DIR/plugins/ctrl_toggle.sh"
+    click_script="$CONFIG_DIR/plugins/ctrl_toggle.sh" \
+    script="$CONFIG_DIR/plugins/ctrl_close.sh" \
+  --subscribe control front_app_switched
 
 # Volume
 sketchybar --add item volume right \
@@ -97,6 +99,7 @@ sketchybar --add item volume right \
     label.padding_right=10 \
     icon.padding_right=4 \
     script="$CONFIG_DIR/plugins/volume.sh" \
+    click_script="NAME=volume BUTTON=clicked $CONFIG_DIR/plugins/volume.sh" \
   --subscribe volume volume_change
 
 # Wi-Fi
@@ -110,6 +113,7 @@ sketchybar --add item wifi right \
     icon.padding_right=4 \
     script="$CONFIG_DIR/plugins/wifi.sh" \
     update_freq=30 \
+    click_script="open 'x-apple.systempreferences:com.apple.wifi-settings-extension'" \
   --subscribe wifi wifi_change
 
 # Battery
@@ -123,6 +127,7 @@ sketchybar --add item battery right \
     icon.padding_right=4 \
     script="$CONFIG_DIR/plugins/battery.sh" \
     update_freq=120 \
+    click_script="open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'" \
   --subscribe battery power_source_change
 
 # Clock
@@ -134,6 +139,7 @@ sketchybar --add item clock right \
     padding_left=6 \
     padding_right=6 \
     script="$CONFIG_DIR/plugins/clock.sh" \
+    click_script="open -a Calendar" \
     update_freq=10
 
 # Twinkling star
@@ -163,7 +169,7 @@ row() {
       background.height=28 \
       background.drawing=off \
       script="$CONFIG_DIR/plugins/$1.sh" \
-      click_script="NAME=$1 BUTTON=clicked $CONFIG_DIR/plugins/$1.sh"
+      click_script="NAME=$1 BUTTON=clicked $CONFIG_DIR/plugins/$1.sh; sketchybar --set control popup.drawing=off"
 }
 
 row ctrl_volume "$VOLUME"

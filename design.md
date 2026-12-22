@@ -56,10 +56,13 @@ green/yellow/red only encode battery state.
 - 15 fps cap for a retro feel.
 - Five drifting nebula blobs (purple, blue, cyan, pink) made of gaussian dust
   pixels, additively blended.
-- Star field: ~1 per 900 logical pixels, individual twinkle phases, occasional
-  four-point sparkle.
-- Black hole at (0.72 w, 0.58 h): rotating accretion disk (yellow -> pink ->
-  purple -> blue by radius), cyan photon ring, hard event horizon.
+- Three parallax star layers drifting at different speeds, individual
+  twinkle phases, occasional four-point sparkles.
+- A ringed pixel planet with upper-left lighting, drifting slowly.
+- Soft radial vignette to pull the eye to the centre.
+- Black hole at (0.74 w, 0.56 h): rotating accretion disk (yellow -> pink ->
+  purple -> blue by radius), cyan photon ring with a lensing arc, hard
+  event horizon.
 
 ### 2. Bar - SketchyBar
 

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
+CONFIG_DIR="$HOME/.config/sketchybar"
+source "$CONFIG_DIR/colors.sh"
+
 sketchybar --set "$NAME" label="Lock screen"
 if [ "${BUTTON:-}" = "clicked" ]; then
-  osascript -e 'tell application "System Events" to keystroke "q" using {command down, control down}'
+  open -a /System/Library/CoreServices/ScreenSaverEngine.app
 fi

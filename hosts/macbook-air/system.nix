@@ -54,6 +54,11 @@
 
     screencapture.target = "file";
 
+    screensaver = {
+      askForPassword = true;
+      askForPasswordDelay = 0;
+    };
+
     dock = {
       autohide = true;
       expose-group-apps = true;

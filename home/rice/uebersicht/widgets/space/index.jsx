@@ -1,4 +1,4 @@
-// Tokyo Night space - animated pixel-art nebula + black hole.
+// Tokyo Night space - animated pixel-art nebula, ringed planet and black hole.
 // Übersicht desktop widget. Everything is drawn into a low-resolution
 // canvas that is upscaled with nearest-neighbour filtering.
 
@@ -41,15 +41,15 @@ function hexToRgba(hex, alpha) {
 }
 
 function makeNebula(w, h) {
-  const colors = [PALETTE.purple, PALETTE.blue, PALETTE.cyan, PALETTE.pink];
-  return Array.from({ length: 5 }, (_, i) => ({
+  const colors = [PALETTE.purple, PALETTE.blue, PALETTE.cyan, PALETTE.pink, PALETTE.blue, PALETTE.purple];
+  return Array.from({ length: 6 }, (_, i) => ({
     x: rand(0.1, 0.9) * w,
     y: rand(0.1, 0.9) * h,
-    radius: rand(0.08, 0.18) * Math.min(w, h),
+    radius: rand(0.07, 0.19) * Math.min(w, h),
     color: colors[i % colors.length],
     speed: rand(0.02, 0.06),
     phase: rand(0, Math.PI * 2),
-    points: Array.from({ length: 160 }, () => {
+    points: Array.from({ length: 180 }, () => {
       const a = Math.random() * Math.PI * 2;
       const r = Math.pow(Math.random(), 2);
       return { ox: Math.cos(a) * r, oy: Math.sin(a) * r * 0.6, s: Math.random() };
@@ -59,23 +59,39 @@ function makeNebula(w, h) {
 
 function makeStars(w, h) {
   const colors = [PALETTE.white, PALETTE.white, PALETTE.white, PALETTE.cyan, PALETTE.purple, PALETTE.yellow];
-  return Array.from({ length: Math.round((w * h) / 900) }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    base: rand(0.15, 0.7),
-    amp: rand(0.1, 0.3),
-    speed: rand(0.5, 2.0),
-    phase: rand(0, Math.PI * 2),
-    color: pick(colors),
-    big: Math.random() < 0.06,
-  }));
+  const layers = [
+    { density: 2600, speed: 0.6, big: false },
+    { density: 2200, speed: 1.4, big: false },
+    { density: 4200, speed: 2.6, big: true },
+  ];
+  return layers.flatMap((layer) =>
+    Array.from({ length: Math.max(8, Math.round((w * h) / layer.density)) }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      base: rand(0.12, 0.6),
+      amp: rand(0.1, 0.3),
+      twinkle: rand(0.5, 2.0),
+      phase: rand(0, Math.PI * 2),
+      speed: layer.speed,
+      color: pick(colors),
+      big: layer.big && Math.random() < 0.2,
+    })),
+  );
+}
+
+function makePlanet(w, h) {
+  return {
+    x: w * 0.16,
+    y: h * 0.74,
+    r: Math.max(3, Math.round(Math.min(w, h) * 0.05)),
+  };
 }
 
 function makeBlackHole(w, h) {
   return {
-    cx: w * 0.72,
-    cy: h * 0.58,
-    r: Math.min(w, h) * 0.055,
+    cx: w * 0.74,
+    cy: h * 0.56,
+    r: Math.max(4, Math.round(Math.min(w, h) * 0.055)),
     disk: Array.from({ length: 320 }, () => ({
       angle: rand(0, Math.PI * 2),
       radius: rand(1.4, 3.6),
@@ -98,19 +114,49 @@ function drawNebula(ctx, blobs, time) {
   ctx.globalCompositeOperation = "source-over";
 }
 
-function drawStars(ctx, stars, time) {
+function drawStars(ctx, stars, time, w) {
   for (const s of stars) {
-    const a = Math.max(0, Math.min(1, s.base + Math.sin(time * s.speed + s.phase) * s.amp));
+    const x = Math.round((s.x + time * s.speed) % w);
+    const a = Math.max(0, Math.min(1, s.base + Math.sin(time * s.twinkle + s.phase) * s.amp));
     ctx.fillStyle = hexToRgba(s.color, a);
-    ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
-    if (s.big && a > 0.55) {
+    ctx.fillRect(x, Math.round(s.y), 1, 1);
+    if (s.big && a > 0.5) {
       ctx.fillStyle = hexToRgba(s.color, a * 0.35);
-      ctx.fillRect(Math.round(s.x) - 1, Math.round(s.y), 1, 1);
-      ctx.fillRect(Math.round(s.x) + 1, Math.round(s.y), 1, 1);
-      ctx.fillRect(Math.round(s.x), Math.round(s.y) - 1, 1, 1);
-      ctx.fillRect(Math.round(s.x), Math.round(s.y) + 1, 1, 1);
+      ctx.fillRect(x - 1, Math.round(s.y), 1, 1);
+      ctx.fillRect(x + 1, Math.round(s.y), 1, 1);
+      ctx.fillRect(x, Math.round(s.y) - 1, 1, 1);
+      ctx.fillRect(x, Math.round(s.y) + 1, 1, 1);
     }
   }
+}
+
+function drawPlanet(ctx, p, time) {
+  const cx = Math.round(p.x + Math.sin(time * 0.02) * 4);
+  const cy = Math.round(p.y + Math.cos(time * 0.017) * 2);
+  const r = p.r;
+
+  const ringPixel = (a, alpha) => {
+    ctx.fillStyle = hexToRgba(PALETTE.purple, alpha);
+    ctx.fillRect(Math.round(cx + Math.cos(a) * r * 2.1), Math.round(cy + Math.sin(a) * r * 0.55), 1, 1);
+  };
+
+  // back half of the ring
+  for (let a = Math.PI; a < Math.PI * 2; a += 0.04) ringPixel(a, 0.4);
+
+  // planet body, lit from the upper left
+  for (let dy = -r; dy <= r; dy++) {
+    const span = Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)));
+    for (let dx = -span; dx <= span; dx++) {
+      const d = Math.sqrt(dx * dx + dy * dy) / r;
+      const lit = Math.max(0, -(dx / r) * 0.7 - (dy / r) * 0.5);
+      const color = lit > 0.35 ? PALETTE.cyan : lit > 0.08 ? PALETTE.blue : PALETTE.purple;
+      ctx.fillStyle = hexToRgba(color, 0.3 + (1 - d) * 0.45);
+      ctx.fillRect(cx + dx, cy + dy, 1, 1);
+    }
+  }
+
+  // front half of the ring
+  for (let a = 0; a < Math.PI; a += 0.04) ringPixel(a, 0.55);
 }
 
 function drawBlackHole(ctx, bh, time) {
@@ -126,6 +172,12 @@ function drawBlackHole(ctx, bh, time) {
     const color = t < 0.25 ? PALETTE.yellow : t < 0.5 ? PALETTE.pink : t < 0.75 ? PALETTE.purple : PALETTE.blue;
     ctx.fillStyle = hexToRgba(color, 0.5 - t * 0.35);
     ctx.fillRect(Math.round(x), Math.round(y), p.size, p.size);
+  }
+
+  // lensing arc above the horizon
+  for (let a = Math.PI * 1.05; a < Math.PI * 1.95; a += 0.05) {
+    ctx.fillStyle = hexToRgba(PALETTE.cyan, 0.22);
+    ctx.fillRect(Math.round(cx + Math.cos(a) * r * 1.35), Math.round(cy + Math.sin(a) * r * 1.2), 1, 1);
   }
   ctx.globalCompositeOperation = "source-over";
 
@@ -143,13 +195,21 @@ function drawBlackHole(ctx, bh, time) {
   }
 }
 
+function drawVignette(ctx, w, h) {
+  const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.75);
+  g.addColorStop(0, "rgba(5,5,8,0)");
+  g.addColorStop(1, "rgba(5,5,8,0.55)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
 function start(canvas) {
   if (canvas.dataset.running) return;
   canvas.dataset.running = "1";
 
   const ctx = canvas.getContext("2d");
   const started = performance.now();
-  let w, h, nebula, stars, blackHole;
+  let w, h, nebula, stars, planet, blackHole;
   let last = started;
   let acc = 0;
 
@@ -160,6 +220,7 @@ function start(canvas) {
     canvas.height = h;
     nebula = makeNebula(w, h);
     stars = makeStars(w, h);
+    planet = makePlanet(w, h);
     blackHole = makeBlackHole(w, h);
   };
 
@@ -172,8 +233,10 @@ function start(canvas) {
       ctx.fillStyle = PALETTE.bg;
       ctx.fillRect(0, 0, w, h);
       drawNebula(ctx, nebula, time);
-      drawStars(ctx, stars, time);
+      drawStars(ctx, stars, time, w);
+      drawPlanet(ctx, planet, time);
       drawBlackHole(ctx, blackHole, time);
+      drawVignette(ctx, w, h);
     }
     requestAnimationFrame(frame);
   };
