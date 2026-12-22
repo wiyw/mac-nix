@@ -68,7 +68,6 @@
       "brave-browser"
       "font-fira-code-nerd-font"
       "font-silkscreen"
-      "font-spleen"
       "fuse-t"
       "ghostty"
       "github"

@@ -66,6 +66,52 @@ sketchybar --add item front_app left \
     padding_left=10 \
   --subscribe front_app front_app_switched
 
+# App launcher
+ROCKET=$(printf '\uf135')
+sketchybar --add item launch left \
+  --set launch icon="$ROCKET" \
+    icon.font="FiraCode Nerd Font:Regular:14.0" \
+    icon.color="$CYAN" \
+    icon.padding_left=10 \
+    label.drawing=off \
+    background.drawing=off \
+    popup.background.color="$BG_DARK" \
+    popup.background.corner_radius=8 \
+    popup.background.border_width=1 \
+    popup.background.border_color="$BAR_BORDER" \
+    popup.y_offset=6 \
+    popup.align=left \
+    popup.drawing=off \
+    click_script="sketchybar --set launch popup.drawing=toggle" \
+    script="$CONFIG_DIR/plugins/popup_close.sh" \
+  --subscribe launch front_app_switched
+
+launch_row() {
+  sketchybar --add item "app_$1" popup.launch \
+    --set "app_$1" icon="$2" \
+      icon.font="FiraCode Nerd Font:Regular:12.0" \
+      icon.padding_left=10 \
+      icon.padding_right=8 \
+      label="$1" \
+      label.font="Silkscreen:Regular:11.0" \
+      label.color="$FG" \
+      label.padding_right=12 \
+      width=180 \
+      background.height=26 \
+      background.drawing=off \
+      click_script="open -a '$3'; sketchybar --set launch popup.drawing=off"
+}
+
+launch_row Rex "$(printf '\uf120')" "Rex"
+launch_row Ghostty "$(printf '\uf120')" "Ghostty"
+launch_row Zed "$(printf '\uf121')" "Zed"
+launch_row Brave "$(printf '\uf0ac')" "Brave Browser"
+launch_row Spotify "$(printf '\uf001')" "Spotify"
+launch_row Vesktop "$(printf '\uf0e6')" "Vesktop"
+launch_row Xcode "$(printf '\uf0ad')" "Xcode"
+launch_row Monitor "$(printf '\uf201')" "Activity Monitor"
+launch_row Settings "$(printf '\uf013')" "System Settings"
+
 # Right side stacks right-to-left in add order: add reversed.
 # Visual order: twinkle | clock | battery | wifi | volume | control
 
@@ -86,7 +132,7 @@ sketchybar --add item control right \
     popup.align=right \
     popup.drawing=off \
     click_script="$CONFIG_DIR/plugins/ctrl_toggle.sh" \
-    script="$CONFIG_DIR/plugins/ctrl_close.sh" \
+    script="$CONFIG_DIR/plugins/popup_close.sh" \
   --subscribe control front_app_switched
 
 # Volume
