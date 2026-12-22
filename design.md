@@ -80,7 +80,8 @@ green/yellow/red only encode battery state.
   CPU/mem, lock screen and sleep.
 - The native menu bar auto-hides (`_HIHideMenuBar`); it only appears when the
   pointer touches the top edge.
-- Clock: `Mon 21:15`, 10 s refresh. Battery: 120 s + on power change, colored.
+- Clock: `Mon 21:15`, 10 s refresh. Music: now-playing line (copy 48 chars),
+  click toggles playback, 2 s refresh. Battery: 120 s + on power change, colored.
   Wi-Fi: SSID, 30 s. Volume: on change.
 
 ### 3. Terminal - Ghostty and Rex

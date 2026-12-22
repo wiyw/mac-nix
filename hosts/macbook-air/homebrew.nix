@@ -44,6 +44,7 @@
       "lsusb"
       "macmon"
       "mole"
+      "nowplaying-cli"
       "qdl"
       "rust"
       {
@@ -92,7 +93,6 @@
       "spotify"
       "steam"
       "temurin@25"
-      "thaw@beta"
       "ubersicht"
       "utm"
       "vesktop"

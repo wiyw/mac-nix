@@ -74,7 +74,8 @@
     "zoxide": "hm:programs.zoxide",
     "zsh-autosuggestions": "hm:autosuggestion.enable",
     "zsh-syntax-highlighting": "hm:syntaxHighlighting.enable",
-    "blueutil": "brew"
+    "blueutil": "brew",
+    "nowplaying-cli": "brew"
   },
   "dotfiles": {
     "aerospace": "managed: home/rice/aerospace",
@@ -115,7 +116,6 @@
     "/Applications/Spacify.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/Glimmik.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/OrbStack.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
-    "/Applications/Thaw.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/KeyClu.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/MaCursor.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/Vorssaint.app": "manual: kept by macOS; scripts/login-items.sh recreates it",

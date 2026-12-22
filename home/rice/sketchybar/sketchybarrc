@@ -116,6 +116,20 @@ launch_row Xcode "$(printf '\uf0ad')" "Xcode"
 launch_row Monitor "$(printf '\uf201')" "Activity Monitor"
 launch_row Settings "$(printf '\uf013')" "System Settings"
 
+# Now playing
+sketchybar --add item music left \
+  --set music icon="$(printf '\uf001')" \
+    icon.font="FiraCode Nerd Font:Regular:13.0" \
+    icon.color="$GREEN" \
+    icon.padding_left=12 \
+    icon.padding_right=3 \
+    label.font="Silkscreen:Regular:11.0" \
+    label.color="$FG_DIM" \
+    label.max_chars=48 \
+    script="$CONFIG_DIR/plugins/music.sh" \
+    click_script="NAME=music BUTTON=clicked $CONFIG_DIR/plugins/music.sh" \
+    update_freq=2
+
 # Right side stacks right-to-left in add order.
 # Control panel
 sketchybar --add item control right \
@@ -328,5 +342,6 @@ NAME=battery "$CONFIG_DIR/plugins/battery.sh"
 NAME=wifi "$CONFIG_DIR/plugins/wifi.sh"
 NAME=volume "$CONFIG_DIR/plugins/volume.sh"
 NAME=twinkle "$CONFIG_DIR/plugins/twinkle.sh"
+NAME=music "$CONFIG_DIR/plugins/music.sh"
 
 sketchybar --update
