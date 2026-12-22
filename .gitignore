@@ -2,3 +2,4 @@ result
 result-*
 .direnv/
 inventory.tmp.json
+build/
