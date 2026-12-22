@@ -13,6 +13,7 @@
     "automake",
     "bash",
     "bat",
+    "blueutil",
     "bun",
     "cava",
     "cmake",
@@ -94,6 +95,8 @@
     "blackhole-2ch",
     "brave-browser",
     "font-fira-code-nerd-font",
+    "font-silkscreen",
+    "font-spleen",
     "fuse-t",
     "ghostty",
     "github",
@@ -341,6 +344,7 @@
     ".zshrc.hm-backup"
   ],
   "login_items": [
+    "/Users/greyson/Applications/Home Manager Apps/AeroSpace.app",
     "/Applications/Google Drive.app",
     "/Applications/AudioPriorityBar.app",
     "/Applications/Spacify.app",

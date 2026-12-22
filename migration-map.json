@@ -73,7 +73,8 @@
     "zip": "nix:zip",
     "zoxide": "hm:programs.zoxide",
     "zsh-autosuggestions": "hm:autosuggestion.enable",
-    "zsh-syntax-highlighting": "hm:syntaxHighlighting.enable"
+    "zsh-syntax-highlighting": "hm:syntaxHighlighting.enable",
+    "blueutil": "brew"
   },
   "dotfiles": {
     "aerospace": "managed: home/rice/aerospace",
@@ -120,6 +121,7 @@
     "/Applications/MaCursor.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/Vorssaint.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
     "/Applications/vesktop.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
-    "/Applications/Glorious Core.app": "manual: kept by macOS; scripts/login-items.sh recreates it"
+    "/Applications/Glorious Core.app": "manual: kept by macOS; scripts/login-items.sh recreates it",
+    "/Users/greyson/Applications/Home Manager Apps/AeroSpace.app": "unmanaged: AeroSpace adds itself (start-at-login)"
   }
 }
