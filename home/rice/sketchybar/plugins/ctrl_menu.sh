@@ -11,6 +11,7 @@ DETAIL=(
   det_bt_toggle det_bt_settings
   det_bat_settings
   det_cpu_monitor
+  det_focus_toggle det_focus_settings
 )
 
 hide_all() {
@@ -49,5 +50,9 @@ case "${1:-main}" in
   cpu)
     hide_all
     show det_back det_cpu_monitor
+    ;;
+  focus)
+    hide_all
+    show det_back det_focus_toggle det_focus_settings
     ;;
 esac

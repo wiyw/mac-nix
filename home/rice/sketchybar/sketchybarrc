@@ -7,7 +7,7 @@ source "$CONFIG_DIR/colors.sh"
 sketchybar --remove '/.*/' 2>/dev/null || true
 
 MOON=$(printf '\uf186')
-WIFI=$(printf '\uf1eb')
+WIFI=$(printf '\uf0ac') # globe: the wifi glyph is missing from FiraCode Nerd Font
 BATTERY=$(printf '\uf240')
 VOLUME=$(printf '\uf028')
 SLIDERS=$(printf '\uf1de')
@@ -229,6 +229,7 @@ ctrl_row ctrl_wifi "$WIFI" "$MENU wifi" on "Wi-Fi"
 ctrl_row ctrl_bt "$BLUETOOTH" "$MENU bt" on "Bluetooth"
 ctrl_row ctrl_battery "$BATTERY" "$MENU battery" on "Battery"
 ctrl_row ctrl_cpu "$CHIP" "$MENU cpu" on "System"
+ctrl_row ctrl_focus "$MOON" "$MENU focus" on "Focus"
 ctrl_row ctrl_lock "$LOCK" "open -a /System/Library/CoreServices/ScreenSaverEngine.app" on "Lock screen"
 ctrl_row ctrl_sleep "$POWER" "pmset sleepnow" on "Sleep"
 
@@ -259,6 +260,11 @@ ctrl_row det_bat_settings "$GEAR" \
 
 ctrl_row det_cpu_monitor "$CHART" \
   "open -a 'Activity Monitor'; sketchybar --set control popup.drawing=off" off "Activity Monitor"
+
+ctrl_row det_focus_toggle "$MOON" \
+  "if shortcuts list 2>/dev/null | grep -qx 'Toggle Focus'; then shortcuts run 'Toggle Focus'; else open 'x-apple.systempreferences:com.apple.Focus-Settings.extension'; fi" off "Toggle Focus"
+ctrl_row det_focus_settings "$GEAR" \
+  "open 'x-apple.systempreferences:com.apple.Focus-Settings.extension'; sketchybar --set control popup.drawing=off" off "Focus settings"
 
 # Initial paint
 "$CONFIG_DIR/plugins/workspaces.sh"

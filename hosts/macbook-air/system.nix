@@ -54,6 +54,17 @@
 
     screencapture.target = "file";
 
+    # Native menu bar extras are hidden; SketchyBar's control panel covers them.
+    controlcenter = {
+      AirDrop = false;
+      BatteryShowPercentage = false;
+      Bluetooth = false;
+      Display = false;
+      FocusModes = false;
+      NowPlaying = false;
+      Sound = false;
+    };
+
     screensaver = {
       askForPassword = true;
       askForPasswordDelay = 0;
@@ -132,6 +143,20 @@
         # auto-hides and still appears when the pointer touches the top,
         # so menu bar apps stay reachable.
         "_HIHideMenuBar" = true;
+      };
+      "com.apple.controlcenter" = {
+        "NSStatusItem VisibleCC Battery" = false;
+        "NSStatusItem VisibleCC Clock" = false;
+        "NSStatusItem VisibleCC UserSwitcher" = false;
+        "NSStatusItem VisibleCC WiFi" = false;
+        Battery = 24;
+        Clock = 24;
+        UserSwitcher = 24;
+        WiFi = 24;
+        Siri = 24;
+        Spotlight = 24;
+        ScreenMirroring = 24;
+        MusicRecognition = 24;
       };
       "com.apple.screencapture" = {
         style = "display";
