@@ -1,5 +1,13 @@
 { ... }:
 {
+  launchd.agents.uebersicht = {
+    enable = true;
+    config = {
+      ProgramArguments = [ "/usr/bin/open" "-a" "Übersicht" ];
+      RunAtLoad = true;
+    };
+  };
+
   home.file = {
     # Ghostty and Rex both read this.
     ".config/ghostty/config".source = ./rice/ghostty/config;

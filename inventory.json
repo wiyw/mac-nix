@@ -184,7 +184,6 @@
     "fuse-t",
     "GarageBand",
     "GitHub Desktop",
-    "Glimmik",
     "Glorious Core",
     "Godot",
     "Google Chrome",
@@ -329,7 +328,6 @@
     "/Users/greyson/Applications/Home Manager Apps/AeroSpace.app",
     "/Applications/Google Drive.app",
     "/Applications/Spacify.app",
-    "/Applications/Glimmik.app",
     "/Applications/OrbStack.app",
     "/Applications/KeyClu.app",
     "/Applications/MaCursor.app",
@@ -345,7 +343,10 @@
     "sh.brew.borders.plist",
     "sh.brew.sketchybar.plist"
   ],
-  "npm_global": [],
+  "npm_global": [
+    "npm@11.21.3",
+    "omniroute@3.8.48"
+  ],
   "cargo_bins": [
     "cargo-cache",
     "cargo-sweep",
