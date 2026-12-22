@@ -1,20 +1,24 @@
 #!/usr/bin/env bash
-# SketchyBar - Tokyo Night rice
+# SketchyBar - Tokyo Night: Deep Space
 CONFIG_DIR="$HOME/.config/sketchybar"
 source "$CONFIG_DIR/colors.sh"
 
-APPLE=$(printf '\uf179')
+# Start from a clean slate so item order is deterministic.
+sketchybar --remove '/.*/' 2>/dev/null || true
+
+MOON=$(printf '\uf186')
 WIFI=$(printf '\uf1eb')
 BATTERY=$(printf '\uf240')
 VOLUME=$(printf '\uf028')
-CLOCK=$(printf '\uf017')
 
 sketchybar --bar \
-  height=36 \
+  height=32 \
   blur_radius=30 \
   color="$BAR_COLOR" \
-  padding_left=8 \
-  padding_right=8 \
+  border_width=1 \
+  border_color="$BAR_BORDER" \
+  padding_left=10 \
+  padding_right=10 \
   position=top \
   topmost=on \
   sticky=on \
@@ -22,25 +26,25 @@ sketchybar --bar \
 
 sketchybar --add event aerospace_workspace_change
 
-# Apple logo
-sketchybar --add item apple left \
-  --set apple icon="$APPLE" \
-    icon.font="FiraCode Nerd Font:Regular:16.0" \
-    icon.color="$BLUE" \
+# Moon sigil
+sketchybar --add item moon left \
+  --set moon icon="$MOON" \
+    icon.font="FiraCode Nerd Font:Regular:15.0" \
+    icon.color="$PURPLE" \
     label.drawing=off \
     background.drawing=off \
-    padding_right=6
+    padding_right=8
 
 # AeroSpace workspaces
 for sid in 1 2 3 4 5 6; do
   sketchybar --add item ws$sid left \
     --set ws$sid icon="$sid" \
-      icon.font="FiraCode Nerd Font:Bold:13.0" \
+      icon.font="Silkscreen:Bold:12.0" \
       icon.padding_left=7 \
       icon.padding_right=7 \
       label.drawing=off \
-      background.height=22 \
-      background.corner_radius=6 \
+      background.height=20 \
+      background.corner_radius=4 \
       background.drawing=off \
       script="$CONFIG_DIR/plugins/workspaces.sh" \
       click_script="aerospace workspace $sid" \
@@ -51,52 +55,67 @@ done
 sketchybar --add item front_app left \
   --set front_app script="$CONFIG_DIR/plugins/front_app.sh" \
     icon.drawing=off \
-    label.font="FiraCode Nerd Font:Regular:13.0" \
+    label.font="Silkscreen:Regular:12.0" \
     label.color="$FG" \
-    padding_left=6 \
+    padding_left=10 \
   --subscribe front_app front_app_switched
 
-# Volume
-sketchybar --add item volume right \
-  --set volume icon="$VOLUME" \
-    icon.font="FiraCode Nerd Font:Regular:13.0" \
-    icon.color="$PURPLE" \
-    label.font="FiraCode Nerd Font:Regular:12.0" \
-    label.color="$FG_DIM" \
-    script="$CONFIG_DIR/plugins/volume.sh" \
-  --subscribe volume volume_change
+# Right-side items stack right-to-left in the order they are added,
+# so add them reversed: clock (rightmost) ... twinkle (leftmost).
 
-# Wi-Fi
-sketchybar --add item wifi right \
-  --set wifi icon="$WIFI" \
-    icon.font="FiraCode Nerd Font:Regular:13.0" \
-    icon.color="$CYAN" \
-    label.font="FiraCode Nerd Font:Regular:12.0" \
-    label.color="$FG_DIM" \
-    script="$CONFIG_DIR/plugins/wifi.sh" \
-    update_freq=30 \
-  --subscribe wifi wifi_change
+# Clock
+sketchybar --add item clock right \
+  --set clock \
+    icon.drawing=off \
+    label.font="Silkscreen:Regular:11.0" \
+    label.color="$FG" \
+    padding_left=6 \
+    script="$CONFIG_DIR/plugins/clock.sh" \
+    update_freq=10
 
 # Battery
 sketchybar --add item battery right \
   --set battery icon="$BATTERY" \
     icon.font="FiraCode Nerd Font:Regular:13.0" \
     icon.color="$GREEN" \
-    label.font="FiraCode Nerd Font:Regular:12.0" \
+    label.font="Silkscreen:Regular:10.0" \
     label.color="$FG_DIM" \
     script="$CONFIG_DIR/plugins/battery.sh" \
     update_freq=120 \
   --subscribe battery power_source_change
 
-# Clock
-sketchybar --add item clock right \
-  --set clock icon="$CLOCK" \
-    icon.font="FiraCode Nerd Font:Regular:12.0" \
-    icon.color="$YELLOW" \
-    label.font="FiraCode Nerd Font:Regular:12.0" \
+# Wi-Fi
+sketchybar --add item wifi right \
+  --set wifi icon="$WIFI" \
+    icon.font="FiraCode Nerd Font:Regular:13.0" \
+    icon.color="$CYAN" \
+    label.font="Silkscreen:Regular:10.0" \
     label.color="$FG_DIM" \
-    script="$CONFIG_DIR/plugins/clock.sh" \
-    update_freq=10
+    script="$CONFIG_DIR/plugins/wifi.sh" \
+    update_freq=30 \
+  --subscribe wifi wifi_change
+
+# Volume
+sketchybar --add item volume right \
+  --set volume icon="$VOLUME" \
+    icon.font="FiraCode Nerd Font:Regular:13.0" \
+    icon.color="$PURPLE" \
+    label.font="Silkscreen:Regular:10.0" \
+    label.color="$FG_DIM" \
+    script="$CONFIG_DIR/plugins/volume.sh" \
+  --subscribe volume volume_change
+
+# Twinkling star
+sketchybar --add item twinkle right \
+  --set twinkle icon="." \
+    icon.font="FiraCode Nerd Font:Regular:13.0" \
+    icon.color="$PURPLE" \
+    icon.padding_left=8 \
+    icon.padding_right=8 \
+    label.drawing=off \
+    background.drawing=off \
+    update_freq=1 \
+    script="$CONFIG_DIR/plugins/twinkle.sh"
 
 # Initial paint
 "$CONFIG_DIR/plugins/workspaces.sh"
@@ -105,5 +124,6 @@ NAME=clock "$CONFIG_DIR/plugins/clock.sh"
 NAME=battery "$CONFIG_DIR/plugins/battery.sh"
 NAME=wifi "$CONFIG_DIR/plugins/wifi.sh"
 NAME=volume "$CONFIG_DIR/plugins/volume.sh"
+NAME=twinkle "$CONFIG_DIR/plugins/twinkle.sh"
 
 sketchybar --update
