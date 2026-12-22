@@ -1,0 +1,47 @@
+/**
+ * Tokyo Night for Vesktop / Vencord
+ * Enable in Vesktop Settings -> Themes (or paste into QuickCSS).
+ */
+:root {
+  --tn-bg: #1a1b26;
+  --tn-bg-dark: #16161e;
+  --tn-bg-deep: #101014;
+  --tn-fg: #c0caf5;
+  --tn-fg-dim: #a9b1d6;
+  --tn-blue: #7aa2f7;
+  --tn-purple: #bb9af7;
+  --tn-cyan: #7dcfff;
+  --tn-green: #9ece6a;
+  --tn-yellow: #e0af68;
+  --tn-red: #f7768e;
+  --tn-grey: #414868;
+}
+
+.theme-dark {
+  --background-primary: var(--tn-bg);
+  --background-secondary: var(--tn-bg-dark);
+  --background-secondary-alt: var(--tn-bg-deep);
+  --background-tertiary: var(--tn-bg-dark);
+  --background-floating: var(--tn-bg-dark);
+  --background-modifier-hover: rgba(122, 162, 247, 0.12);
+  --background-modifier-active: rgba(122, 162, 247, 0.2);
+  --background-modifier-selected: rgba(122, 162, 247, 0.22);
+
+  --text-normal: var(--tn-fg);
+  --text-muted: var(--tn-fg-dim);
+  --text-link: var(--tn-cyan);
+  --header-primary: var(--tn-fg);
+  --header-secondary: var(--tn-fg-dim);
+
+  --interactive-normal: var(--tn-fg-dim);
+  --interactive-hover: var(--tn-fg);
+  --interactive-active: #ffffff;
+
+  --brand-experiment: var(--tn-blue);
+  --brand-experiment-560: var(--tn-purple);
+
+  --channeltextarea-background: var(--tn-bg-dark);
+  --scrollbar-thin-thumb: var(--tn-grey);
+  --scrollbar-auto-thumb: var(--tn-grey);
+  --scrollbar-auto-track: var(--tn-bg-dark);
+}

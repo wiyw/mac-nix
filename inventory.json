@@ -128,6 +128,7 @@
     "steam",
     "temurin@25",
     "thaw@beta",
+    "ubersicht",
     "utm",
     "vesktop",
     "vorssaint",
@@ -257,6 +258,7 @@
     "TestFlight",
     "Thaw",
     "The Legend of Zelda - Ocarina of Time",
+    "Übersicht",
     "Uninstall Resolve",
     "Utilities",
     "UTM",
@@ -283,11 +285,13 @@
     "ROUNDS"
   ],
   "config_entries": [
+    "aerospace",
     "browser-harness",
     "configstore",
     "fex-emu",
     "fff-gpui",
     "gh",
+    "ghostty",
     "git",
     "htop",
     "iterm2",
@@ -298,6 +302,7 @@
     "opencode",
     "raycast",
     "rizin",
+    "sketchybar",
     "spicetify",
     "starship.toml",
     "zed"

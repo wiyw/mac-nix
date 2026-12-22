@@ -15,7 +15,6 @@ sketchybar --bar \
   color="$BAR_COLOR" \
   padding_left=8 \
   padding_right=8 \
-  font="FiraCode Nerd Font:Regular:13.0" \
   position=top \
   topmost=on \
   sticky=on \
@@ -87,7 +86,7 @@ sketchybar --add item battery right \
     label.color="$FG_DIM" \
     script="$CONFIG_DIR/plugins/battery.sh" \
     update_freq=120 \
-  --subscribe battery power_source_change system_wake
+  --subscribe battery power_source_change
 
 # Clock
 sketchybar --add item clock right \

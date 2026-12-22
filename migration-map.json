@@ -76,11 +76,13 @@
     "zsh-syntax-highlighting": "hm:syntaxHighlighting.enable"
   },
   "dotfiles": {
+    "aerospace": "managed: home/rice/aerospace",
     "browser-harness": "unmanaged: tool state",
     "configstore": "unmanaged: tool state",
     "fex-emu": "unmanaged: app state",
     "fff-gpui": "managed: home/dotfiles/fff-gpui",
     "gh": "unmanaged: contains credentials, re-auth with `gh auth login`",
+    "ghostty": "managed: home/rice/ghostty (also read by Rex)",
     "git": "managed: home-manager programs.git",
     "htop": "unmanaged: empty",
     "iterm2": "unmanaged: app-managed",
@@ -91,6 +93,7 @@
     "opencode": "managed: home/dotfiles/opencode",
     "raycast": "unmanaged: app-managed",
     "rizin": "unmanaged: app state",
+    "sketchybar": "managed: home/rice/sketchybar",
     "spicetify": "managed: home/dotfiles/spicetify",
     "starship.toml": "managed: home-manager programs.starship",
     "zed": "managed: home/dotfiles/zed (settings, keymap, tasks)"
