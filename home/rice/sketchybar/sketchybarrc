@@ -10,6 +10,12 @@ MOON=$(printf '\uf186')
 WIFI=$(printf '\uf1eb')
 BATTERY=$(printf '\uf240')
 VOLUME=$(printf '\uf028')
+SLIDERS=$(printf '\uf1de')
+SUN=$(printf '\uf185')
+BLUETOOTH=$(printf '\uf293')
+CHIP=$(printf '\uf2db')
+LOCK=$(printf '\uf023')
+POWER=$(printf '\uf011')
 
 sketchybar --bar \
   height=32 \
@@ -60,40 +66,26 @@ sketchybar --add item front_app left \
     padding_left=10 \
   --subscribe front_app front_app_switched
 
-# Right-side items stack right-to-left in the order they are added,
-# so add them reversed: clock (rightmost) ... twinkle (leftmost).
+# Right side stacks right-to-left in add order: add reversed.
+# Visual order: twinkle | clock | battery | wifi | volume | control
 
-# Clock
-sketchybar --add item clock right \
-  --set clock \
-    icon.drawing=off \
-    label.font="Silkscreen:Regular:11.0" \
-    label.color="$FG" \
-    padding_left=6 \
-    script="$CONFIG_DIR/plugins/clock.sh" \
-    update_freq=10
-
-# Battery
-sketchybar --add item battery right \
-  --set battery icon="$BATTERY" \
+# Control panel
+sketchybar --add item control right \
+  --set control icon="$SLIDERS" \
     icon.font="FiraCode Nerd Font:Regular:13.0" \
-    icon.color="$GREEN" \
-    label.font="Silkscreen:Regular:10.0" \
-    label.color="$FG_DIM" \
-    script="$CONFIG_DIR/plugins/battery.sh" \
-    update_freq=120 \
-  --subscribe battery power_source_change
-
-# Wi-Fi
-sketchybar --add item wifi right \
-  --set wifi icon="$WIFI" \
-    icon.font="FiraCode Nerd Font:Regular:13.0" \
-    icon.color="$CYAN" \
-    label.font="Silkscreen:Regular:10.0" \
-    label.color="$FG_DIM" \
-    script="$CONFIG_DIR/plugins/wifi.sh" \
-    update_freq=30 \
-  --subscribe wifi wifi_change
+    icon.color="$YELLOW" \
+    icon.padding_left=8 \
+    icon.padding_right=8 \
+    label.drawing=off \
+    background.drawing=off \
+    popup.background.color="$BG_DARK" \
+    popup.background.corner_radius=8 \
+    popup.background.border_width=1 \
+    popup.background.border_color="$BAR_BORDER" \
+    popup.y_offset=6 \
+    popup.align=right \
+    popup.drawing=off \
+    click_script="$CONFIG_DIR/plugins/ctrl_toggle.sh"
 
 # Volume
 sketchybar --add item volume right \
@@ -102,8 +94,47 @@ sketchybar --add item volume right \
     icon.color="$PURPLE" \
     label.font="Silkscreen:Regular:10.0" \
     label.color="$FG_DIM" \
+    label.padding_right=10 \
+    icon.padding_right=4 \
     script="$CONFIG_DIR/plugins/volume.sh" \
   --subscribe volume volume_change
+
+# Wi-Fi
+sketchybar --add item wifi right \
+  --set wifi icon="$WIFI" \
+    icon.font="FiraCode Nerd Font:Regular:13.0" \
+    icon.color="$CYAN" \
+    label.font="Silkscreen:Regular:10.0" \
+    label.color="$FG_DIM" \
+    label.padding_right=10 \
+    icon.padding_right=4 \
+    script="$CONFIG_DIR/plugins/wifi.sh" \
+    update_freq=30 \
+  --subscribe wifi wifi_change
+
+# Battery
+sketchybar --add item battery right \
+  --set battery icon="$BATTERY" \
+    icon.font="FiraCode Nerd Font:Regular:13.0" \
+    icon.color="$GREEN" \
+    label.font="Silkscreen:Regular:10.0" \
+    label.color="$FG_DIM" \
+    label.padding_right=10 \
+    icon.padding_right=4 \
+    script="$CONFIG_DIR/plugins/battery.sh" \
+    update_freq=120 \
+  --subscribe battery power_source_change
+
+# Clock
+sketchybar --add item clock right \
+  --set clock \
+    icon.drawing=off \
+    label.font="Silkscreen:Regular:11.0" \
+    label.color="$FG" \
+    padding_left=6 \
+    padding_right=6 \
+    script="$CONFIG_DIR/plugins/clock.sh" \
+    update_freq=10
 
 # Twinkling star
 sketchybar --add item twinkle right \
@@ -116,6 +147,32 @@ sketchybar --add item twinkle right \
     background.drawing=off \
     update_freq=1 \
     script="$CONFIG_DIR/plugins/twinkle.sh"
+
+# --- control panel rows ---------------------------------------------------
+row() {
+  sketchybar --add item "$1" popup.control \
+    --set "$1" \
+      icon="$2" \
+      icon.font="FiraCode Nerd Font:Regular:12.0" \
+      icon.padding_left=10 \
+      icon.padding_right=8 \
+      label.font="Silkscreen:Regular:11.0" \
+      label.color="$FG" \
+      label.padding_right=12 \
+      width=210 \
+      background.height=28 \
+      background.drawing=off \
+      script="$CONFIG_DIR/plugins/$1.sh" \
+      click_script="NAME=$1 BUTTON=clicked $CONFIG_DIR/plugins/$1.sh"
+}
+
+row ctrl_volume "$VOLUME"
+row ctrl_wifi "$WIFI"
+row ctrl_bt "$BLUETOOTH"
+row ctrl_battery "$BATTERY"
+row ctrl_cpu "$CHIP"
+row ctrl_lock "$LOCK"
+row ctrl_sleep "$POWER"
 
 # Initial paint
 "$CONFIG_DIR/plugins/workspaces.sh"

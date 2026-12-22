@@ -65,11 +65,18 @@ green/yellow/red only encode battery state.
 
 `home/rice/sketchybar/`
 
-- 32 px tall, blurred `#16161e` at 80% opacity, 1 px purple hairline border.
+- Top edge, 32 px tall, blurred `#16161e` at 80% opacity, 1 px purple hairline.
+- The center stays empty for the physical notch and Vorssaint's Dynamic Island.
 - Left: moon sigil, workspaces 1-6 (Silkscreen bold; focused = blue pill with
   dark text), front app name.
-- Right, left-to-right: twinkling star, volume, Wi-Fi, battery, clock.
-  (SketchyBar stacks right items right-to-left, so they are declared reversed.)
+- Right, left-to-right: twinkling star, clock, battery, Wi-Fi, volume,
+  control panel. (SketchyBar stacks right items right-to-left, so they are
+  declared reversed.)
+- Control panel: click the sliders glyph for a right-aligned popup with
+  volume (click = mute), Wi-Fi power, Bluetooth power, battery time,
+  CPU/mem, lock screen and sleep.
+- The native menu bar auto-hides (`_HIHideMenuBar`); it only appears when the
+  pointer touches the top edge.
 - Clock: `Mon 21:15`, 10 s refresh. Battery: 120 s + on power change, colored.
   Wi-Fi: SSID, 30 s. Volume: on change.
 

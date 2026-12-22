@@ -33,6 +33,7 @@
     brews = [
       "anomalyco/tap/opencode"
       "arm-none-eabi-gcc"
+      "blueutil"
       "cava"
       "fabric-installer"
       "ios-deploy"
