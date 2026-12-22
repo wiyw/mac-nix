@@ -87,7 +87,7 @@ sketchybar --add item launch left \
     popup.y_offset=6 \
     popup.align=left \
     popup.drawing=off \
-    click_script="sketchybar --set launch popup.drawing=toggle" \
+    click_script="TARGET=launch $CONFIG_DIR/plugins/popup_toggle.sh" \
     script="$CONFIG_DIR/plugins/popup_close.sh" \
   --subscribe launch front_app_switched
 
@@ -125,11 +125,63 @@ sketchybar --add item music left \
     icon.padding_right=3 \
     label.font="Silkscreen:Regular:11.0" \
     label.color="$FG_DIM" \
-    label.width=150 \
-    label.scroll_duration=100 \
+    label.max_chars=24 \
+    label.scroll_duration=300 \
     scroll_texts=on \
+    popup.background.color="$BG_DARK" \
+    popup.background.corner_radius=8 \
+    popup.background.border_width=1 \
+    popup.background.border_color="$BAR_BORDER" \
+    popup.y_offset=6 \
+    popup.align=left \
+    popup.drawing=off \
     script="$CONFIG_DIR/plugins/music.sh" \
-    click_script="sketchybar --set control popup.drawing=on; $CONFIG_DIR/plugins/ctrl_menu.sh music" \
+    click_script="TARGET=music $CONFIG_DIR/plugins/popup_toggle.sh" \
+    update_freq=2
+
+# Music popup: transport + scrubber
+m_row() {
+  # $1 id, $2 icon, $3 label, $4 action
+  sketchybar --add item "$1" popup.music \
+    --set "$1" icon="$2" \
+      icon.font="FiraCode Nerd Font:Regular:12.0" \
+      icon.color="$FG_DIM" \
+      icon.padding_left=10 \
+      icon.padding_right=6 \
+      label="$3" \
+      label.font="Silkscreen:Regular:10.0" \
+      label.color="$FG" \
+      label.padding_right=10 \
+      background.height=24 \
+      background.drawing=off \
+      click_script="$4"
+}
+
+m_row mpop_prev "$BACK" "Previous" \
+  "nowplaying-cli previous; NAME=music $CONFIG_DIR/plugins/music.sh; $CONFIG_DIR/plugins/music_popup.sh"
+m_row mpop_toggle "$(printf '\uf001')" "Play / pause" \
+  "nowplaying-cli togglePlayPause; NAME=music $CONFIG_DIR/plugins/music.sh; $CONFIG_DIR/plugins/music_popup.sh"
+m_row mpop_next "$PLUS" "Next" \
+  "nowplaying-cli next; NAME=music $CONFIG_DIR/plugins/music.sh; $CONFIG_DIR/plugins/music_popup.sh"
+
+sketchybar --add item mpop_time popup.music \
+  --set mpop_time icon.drawing=off \
+    label="0:00 / 0:00" \
+    label.font="Silkscreen:Regular:10.0" \
+    label.color="$FG_DIM" \
+    label.padding_left=10 \
+    script="$CONFIG_DIR/plugins/music_popup.sh" \
+    update_freq=2
+
+sketchybar --add slider mpop_progress popup.music \
+  --set mpop_progress slider.width=190 \
+    slider.highlight_color="$BLUE" \
+    background.height=8 \
+    background.corner_radius=4 \
+    background.color="$GREY" \
+    background.padding_left=10 \
+    background.padding_right=10 \
+    script="$CONFIG_DIR/plugins/music_popup.sh" \
     update_freq=2
 
 # Right side stacks right-to-left in add order.
@@ -244,7 +296,7 @@ sketchybar --add item all right \
     popup.y_offset=6 \
     popup.align=right \
     popup.drawing=off \
-    click_script="sketchybar --set all popup.drawing=toggle" \
+    click_script="TARGET=all $CONFIG_DIR/plugins/popup_toggle.sh" \
     script="$CONFIG_DIR/plugins/popup_close.sh" \
   --subscribe all front_app_switched
 
