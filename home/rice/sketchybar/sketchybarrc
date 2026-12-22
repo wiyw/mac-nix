@@ -367,7 +367,7 @@ ctrl_row ctrl_battery "$BATTERY" "$MENU battery" on "Battery"
 ctrl_row ctrl_cpu "$CHIP" "$MENU cpu" on "System"
 ctrl_row ctrl_focus "$MOON" "$MENU focus" on "Focus"
 ctrl_row ctrl_music "$(printf '\uf001')" "$MENU music" on "Music"
-ctrl_row ctrl_lock "$LOCK" "open -a /System/Library/CoreServices/ScreenSaverEngine.app" on "Lock screen"
+ctrl_row ctrl_lock "$LOCK" "pmset displaysleepnow" on "Lock screen"
 ctrl_row ctrl_sleep "$POWER" "pmset sleepnow" on "Sleep"
 
 # detail rows

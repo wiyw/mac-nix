@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Music popup: time label + scrubber position.
-# The media player often reports elapsedTime as 0 forever, so progress is
-# tracked locally: state = title|accumulated_seconds|segment_start_epoch.
+# Position comes from the player itself when it exposes one (Spotify/Music via
+# AppleScript); otherwise it is tracked locally from a timestamp cache,
+# resynced whenever the player publishes a fresh elapsed time.
+# Cache format: title|accumulated_seconds|segment_start_epoch|last_reported
 CONFIG_DIR="$HOME/.config/sketchybar"
 source "$CONFIG_DIR/colors.sh"
 
@@ -25,11 +27,20 @@ if [ -z "$title" ] || [ "$title" = "null" ] || [ -z "$dur" ] || [ "$dur" = "null
   exit 0
 fi
 
+# Exact position straight from the player, if it answers.
+exact=""
+if pgrep -x Spotify >/dev/null 2>&1; then
+  exact=$(osascript -e 'tell application "Spotify" to player position' 2>/dev/null)
+elif pgrep -x Music >/dev/null 2>&1; then
+  exact=$(osascript -e 'tell application "Music" to player position' 2>/dev/null)
+fi
+
 c_title=""
 c_acc=0
 c_start=$now
+c_reported=""
 if [ -f "$state_file" ]; then
-  IFS='|' read -r c_title c_acc c_start <"$state_file" || true
+  IFS='|' read -r c_title c_acc c_start c_reported <"$state_file" || true
 fi
 
 if [ "$title" != "$c_title" ]; then
@@ -37,16 +48,20 @@ if [ "$title" != "$c_title" ]; then
   c_start=$now
 fi
 
-# The player reports a real position: trust it.
-if [ -n "$reported" ] && [ "$reported" != "null" ] && [ "${reported%%.*}" -gt 0 ] 2>/dev/null; then
+# A newly published elapsed time is a good resync point.
+if [ -n "$reported" ] && [ "$reported" != "null" ] && [ "$reported" != "$c_reported" ] &&
+  [ "${reported%%.*}" -gt 0 ] 2>/dev/null; then
   c_acc=${reported%%.*}
   c_start=$now
 fi
 
-if [ "$rate" = "1" ]; then
+if [ -n "$exact" ] && [ "${exact%%.*}" -ge 0 ] 2>/dev/null; then
+  elapsed=${exact%%.*}
+  c_acc=$elapsed
+  c_start=$now
+elif [ "$rate" = "1" ]; then
   elapsed=$((c_acc + now - c_start))
 else
-  # Paused: fold the playing segment into the accumulator.
   c_acc=$((c_acc + now - c_start))
   c_start=$now
   elapsed=$c_acc
@@ -56,7 +71,7 @@ dur_i=${dur%%.*}
 [ "$elapsed" -gt "$dur_i" ] && elapsed=$dur_i
 [ "$elapsed" -lt 0 ] && elapsed=0
 
-printf '%s|%d|%d' "$title" "$c_acc" "$c_start" >"$state_file"
+printf '%s|%d|%d|%s' "$title" "$c_acc" "$c_start" "$reported" >"$state_file"
 
 pct=$(awk -v p="$elapsed" -v d="$dur" 'BEGIN { if (d > 0) printf "%d", p * 100 / d; else print 0 }')
 sketchybar --set mpop_time label="$(fmt "$elapsed") / $(fmt "$dur")"

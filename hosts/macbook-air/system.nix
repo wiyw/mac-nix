@@ -187,6 +187,13 @@
     /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
   '';
 
+  # The configured screen saver was a third-party .saver that no longer exists,
+  # which left the lock screen blank. Point it at a built-in one.
+  system.activationScripts.screensaver.text = ''
+    sudo -u ${user} defaults -currentHost write com.apple.screensaver moduleDict \
+      -dict moduleName "Random" path "/System/Library/Screen Savers/Random.saver" type -int 0 || true
+  '';
+
   # Custom lock-screen wallpaper (pixel-art Tokyo Night space scene).
   system.activationScripts.lockscreen.text = ''
     if [ -f ${../..}/home/rice/lockscreen/space-lock.png ]; then

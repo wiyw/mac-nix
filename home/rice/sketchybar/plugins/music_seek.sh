@@ -12,10 +12,17 @@ if [ -z "$dur" ] || [ "$dur" = "null" ]; then
 fi
 
 target=$(awk -v d="$dur" -v p="${PERCENTAGE:-0}" 'BEGIN { printf "%.0f", d * p / 100 }')
-nowplaying-cli seek "$target" >/dev/null 2>&1 || true
 
-# Sync the locally tracked position with the seek target.
-printf '%s|%d|%d' "$title" "$target" "$(date +%s)" >"$state_file"
+# Prefer the player's own API; nowplaying-cli seek is unreliable for some players.
+if pgrep -x Spotify >/dev/null 2>&1; then
+  osascript -e "tell application \"Spotify\" to set player position to $target" >/dev/null 2>&1 || true
+elif pgrep -x Music >/dev/null 2>&1; then
+  osascript -e "tell application \"Music\" to set player position to $target" >/dev/null 2>&1 || true
+else
+  nowplaying-cli seek "$target" >/dev/null 2>&1 || true
+fi
+
+printf '%s|%d|%d|' "$title" "$target" "$(date +%s)" >"$state_file"
 
 sleep 0.3
 "$CONFIG_DIR/plugins/music_popup.sh"
