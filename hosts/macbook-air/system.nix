@@ -128,8 +128,9 @@
         AppleICUForce24HourTime = true;
         AppleMenuBarVisibleInFullscreen = false;
         AppleMiniaturizeOnDoubleClick = false;
-        # SketchyBar owns the top edge; the native menu bar auto-hides
-        # (still appears when the pointer touches the top).
+        # Single bar: SketchyBar owns the top edge. The native menu bar
+        # auto-hides and still appears when the pointer touches the top,
+        # so menu bar apps stay reachable.
         "_HIHideMenuBar" = true;
       };
       "com.apple.screencapture" = {
@@ -159,5 +160,13 @@
   # The application firewall was enabled on the original machine.
   system.activationScripts.firewall.text = ''
     /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
+  '';
+
+  # Custom lock-screen wallpaper (pixel-art Tokyo Night space scene).
+  system.activationScripts.lockscreen.text = ''
+    if [ -f ${../..}/home/rice/lockscreen/space-lock.png ]; then
+      mkdir -p /Library/Caches
+      cp ${../..}/home/rice/lockscreen/space-lock.png /Library/Caches/com.apple.desktop.admin.png || true
+    fi
   '';
 }

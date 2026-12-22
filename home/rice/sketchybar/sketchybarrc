@@ -11,11 +11,16 @@ WIFI=$(printf '\uf1eb')
 BATTERY=$(printf '\uf240')
 VOLUME=$(printf '\uf028')
 SLIDERS=$(printf '\uf1de')
-SUN=$(printf '\uf185')
 BLUETOOTH=$(printf '\uf293')
 CHIP=$(printf '\uf2db')
 LOCK=$(printf '\uf023')
 POWER=$(printf '\uf011')
+ROCKET=$(printf '\uf135')
+BACK=$(printf '\uf060')
+PLUS=$(printf '\uf067')
+MINUS=$(printf '\uf068')
+GEAR=$(printf '\uf013')
+CHART=$(printf '\uf201')
 
 sketchybar --bar \
   height=32 \
@@ -26,6 +31,7 @@ sketchybar --bar \
   padding_left=10 \
   padding_right=10 \
   position=top \
+  y_offset=0 \
   topmost=on \
   sticky=on \
   shadow=off
@@ -67,7 +73,6 @@ sketchybar --add item front_app left \
   --subscribe front_app front_app_switched
 
 # App launcher
-ROCKET=$(printf '\uf135')
 sketchybar --add item launch left \
   --set launch icon="$ROCKET" \
     icon.font="FiraCode Nerd Font:Regular:14.0" \
@@ -103,7 +108,6 @@ launch_row() {
 }
 
 launch_row Rex "$(printf '\uf120')" "Rex"
-launch_row Ghostty "$(printf '\uf120')" "Ghostty"
 launch_row Zed "$(printf '\uf121')" "Zed"
 launch_row Brave "$(printf '\uf0ac')" "Brave Browser"
 launch_row Spotify "$(printf '\uf001')" "Spotify"
@@ -112,9 +116,7 @@ launch_row Xcode "$(printf '\uf0ad')" "Xcode"
 launch_row Monitor "$(printf '\uf201')" "Activity Monitor"
 launch_row Settings "$(printf '\uf013')" "System Settings"
 
-# Right side stacks right-to-left in add order: add reversed.
-# Visual order: twinkle | clock | battery | wifi | volume | control
-
+# Right side stacks right-to-left in add order.
 # Control panel
 sketchybar --add item control right \
   --set control icon="$SLIDERS" \
@@ -145,7 +147,6 @@ sketchybar --add item volume right \
     label.padding_right=10 \
     icon.padding_right=4 \
     script="$CONFIG_DIR/plugins/volume.sh" \
-    click_script="NAME=volume BUTTON=clicked $CONFIG_DIR/plugins/volume.sh" \
   --subscribe volume volume_change
 
 # Wi-Fi
@@ -200,31 +201,64 @@ sketchybar --add item twinkle right \
     update_freq=1 \
     script="$CONFIG_DIR/plugins/twinkle.sh"
 
-# --- control panel rows ---------------------------------------------------
-row() {
+# --- control panel ---------------------------------------------------------
+MENU="$CONFIG_DIR/plugins/ctrl_menu.sh"
+
+ctrl_row() {
+  # $1 id, $2 icon, $3 click command, $4 drawing, $5 label
   sketchybar --add item "$1" popup.control \
     --set "$1" \
       icon="$2" \
       icon.font="FiraCode Nerd Font:Regular:12.0" \
       icon.padding_left=10 \
       icon.padding_right=8 \
+      label="${5:-}" \
       label.font="Silkscreen:Regular:11.0" \
       label.color="$FG" \
       label.padding_right=12 \
       width=210 \
       background.height=28 \
       background.drawing=off \
-      script="$CONFIG_DIR/plugins/$1.sh" \
-      click_script="NAME=$1 BUTTON=clicked $CONFIG_DIR/plugins/$1.sh; sketchybar --set control popup.drawing=off"
+      drawing="${4:-on}" \
+      click_script="$3"
 }
 
-row ctrl_volume "$VOLUME"
-row ctrl_wifi "$WIFI"
-row ctrl_bt "$BLUETOOTH"
-row ctrl_battery "$BATTERY"
-row ctrl_cpu "$CHIP"
-row ctrl_lock "$LOCK"
-row ctrl_sleep "$POWER"
+# main rows
+ctrl_row ctrl_volume "$VOLUME" "$MENU volume" on "Volume"
+ctrl_row ctrl_wifi "$WIFI" "$MENU wifi" on "Wi-Fi"
+ctrl_row ctrl_bt "$BLUETOOTH" "$MENU bt" on "Bluetooth"
+ctrl_row ctrl_battery "$BATTERY" "$MENU battery" on "Battery"
+ctrl_row ctrl_cpu "$CHIP" "$MENU cpu" on "System"
+ctrl_row ctrl_lock "$LOCK" "open -a /System/Library/CoreServices/ScreenSaverEngine.app" on "Lock screen"
+ctrl_row ctrl_sleep "$POWER" "pmset sleepnow" on "Sleep"
+
+# detail rows
+ctrl_row det_back "$BACK" "$MENU main" off "Back"
+
+ctrl_row det_volume_mute "$(printf '\uf131')" \
+  "osascript -e 'set volume output muted not (output muted of (get volume settings))'; NAME=volume $CONFIG_DIR/plugins/volume.sh" off "Mute / unmute"
+ctrl_row det_volume_up "$PLUS" \
+  "osascript -e 'set volume output volume ((output volume of (get volume settings)) + 6)'; NAME=volume $CONFIG_DIR/plugins/volume.sh" off "Volume up"
+ctrl_row det_volume_down "$MINUS" \
+  "osascript -e 'set volume output volume ((output volume of (get volume settings)) - 6)'; NAME=volume $CONFIG_DIR/plugins/volume.sh" off "Volume down"
+ctrl_row det_volume_settings "$GEAR" \
+  "open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'; sketchybar --set control popup.drawing=off" off "Sound settings"
+
+ctrl_row det_wifi_toggle "$WIFI" \
+  "NAME=det_wifi_toggle BUTTON=clicked $CONFIG_DIR/plugins/ctrl_wifi.sh" off "Toggle Wi-Fi"
+ctrl_row det_wifi_settings "$GEAR" \
+  "open 'x-apple.systempreferences:com.apple.wifi-settings-extension'; sketchybar --set control popup.drawing=off" off "Wi-Fi settings"
+
+ctrl_row det_bt_toggle "$BLUETOOTH" \
+  "NAME=det_bt_toggle BUTTON=clicked $CONFIG_DIR/plugins/ctrl_bt.sh" off "Toggle Bluetooth"
+ctrl_row det_bt_settings "$GEAR" \
+  "open 'x-apple.systempreferences:com.apple.BluetoothSettings'; sketchybar --set control popup.drawing=off" off "Bluetooth settings"
+
+ctrl_row det_bat_settings "$GEAR" \
+  "open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'; sketchybar --set control popup.drawing=off" off "Battery settings"
+
+ctrl_row det_cpu_monitor "$CHART" \
+  "open -a 'Activity Monitor'; sketchybar --set control popup.drawing=off" off "Activity Monitor"
 
 # Initial paint
 "$CONFIG_DIR/plugins/workspaces.sh"

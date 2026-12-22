@@ -69,7 +69,6 @@
       "font-fira-code-nerd-font"
       "font-silkscreen"
       "fuse-t"
-      "ghostty"
       "github"
       "godot"
       "google-drive"
