@@ -25,6 +25,8 @@
 
     ".config/fastfetch/config.jsonc".source = ./rice/fastfetch/config.jsonc;
 
+    ".config/safari/pixel-space.css".source = ./rice/safari/pixel-space.css;
+
     # Theme file only - enabling it is a one-time in-app toggle.
     "Library/Application Support/vesktop/themes/tokyo-night.theme.css".source = ./rice/vesktop/tokyo-night.theme.css;
   };

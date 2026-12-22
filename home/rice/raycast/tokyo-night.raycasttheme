@@ -1,0 +1,21 @@
+{
+  "author": "Greyson",
+  "authorUsername": "wiyw",
+  "version": 1,
+  "name": "Tokyo Night Deep Space",
+  "appearance": "dark",
+  "colors": {
+    "background": "#1a1b26",
+    "backgroundSecondary": "#16161e",
+    "text": "#c0caf5",
+    "selection": "#7aa2f7",
+    "loader": "#7dcfff",
+    "red": "#f7768e",
+    "orange": "#ff9e64",
+    "yellow": "#e0af68",
+    "green": "#9ece6a",
+    "blue": "#7aa2f7",
+    "purple": "#bb9af7",
+    "magenta": "#c099ff"
+  }
+}

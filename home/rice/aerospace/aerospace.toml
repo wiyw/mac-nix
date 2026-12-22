@@ -5,6 +5,11 @@ config-version = 2
 
 start-at-login = true
 
+# Window borders (JankyBorders), Tokyo Night colors
+after-startup-command = [
+  'exec-and-forget /opt/homebrew/bin/borders active_color=0xff7aa2f7 inactive_color=0xff414868 width=3.0'
+]
+
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 

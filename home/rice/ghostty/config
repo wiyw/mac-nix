@@ -27,10 +27,10 @@ palette = 15=#c0caf5
 font-family = FiraCode Nerd Font
 font-size = 14
 
-window-padding-x = 10
-window-padding-y = 10
+window-padding-x = 16
+window-padding-y = 16
 window-padding-balance = true
 
-background-opacity = 0.94
+background-opacity = 0.90
 macos-titlebar-style = transparent
 macos-option-as-alt = true

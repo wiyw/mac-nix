@@ -25,6 +25,7 @@
     "fabric-installer",
     "fastfetch",
     "fd",
+    "felixkratz/formulae/borders",
     "felixkratz/formulae/sketchybar",
     "fluid-synth",
     "fzf",
@@ -115,6 +116,7 @@
     "phosphor",
     "picview",
     "playcover-nightly",
+    "raycast",
     "rex-app",
     "roblox",
     "sikarugir",
@@ -153,6 +155,7 @@
     "zqxwce/tap"
   ],
   "brew_services": [
+    "borders",
     "sketchybar",
     "tailscale"
   ],
@@ -229,6 +232,7 @@
     "PlayCover",
     "Pokémon Pokopia",
     "PUKEY GODDESS SHOT TRICK",
+    "Raycast",
     "Rex",
     "Roblox",
     "Safari",
@@ -270,6 +274,7 @@
     "aerospace",
     "browser-harness",
     "configstore",
+    "fastfetch",
     "fex-emu",
     "fff-gpui",
     "gh",
@@ -325,6 +330,7 @@
     ".zshrc.hm-backup"
   ],
   "login_items": [
+    "/Applications/Raycast.app",
     "/Users/greyson/Applications/Home Manager Apps/AeroSpace.app",
     "/Applications/Google Drive.app",
     "/Applications/Spacify.app",

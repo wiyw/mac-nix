@@ -1,0 +1,32 @@
+/* Tokyo Night - Safari user style sheet.
+   Load via Safari > Settings > Advanced > Style Sheet. */
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #1a1b26;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16161e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #414868;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7aa2f7;
+}
+
+::-webkit-scrollbar-corner {
+  background: #16161e;
+}
