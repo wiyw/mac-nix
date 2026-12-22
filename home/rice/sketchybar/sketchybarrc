@@ -129,7 +129,7 @@ sketchybar --add item music left \
     label.scroll_duration=100 \
     scroll_texts=on \
     script="$CONFIG_DIR/plugins/music.sh" \
-    click_script="NAME=music BUTTON=clicked $CONFIG_DIR/plugins/music.sh" \
+    click_script="sketchybar --set control popup.drawing=on; $CONFIG_DIR/plugins/ctrl_menu.sh music" \
     update_freq=2
 
 # Right side stacks right-to-left in add order.
