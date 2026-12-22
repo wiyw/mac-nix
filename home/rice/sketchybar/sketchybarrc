@@ -109,8 +109,8 @@ launch_row() {
 
 launch_row Rex "$(printf '\uf120')" "Rex"
 launch_row Zed "$(printf '\uf121')" "Zed"
-launch_row Brave "$(printf '\uf0ac')" "Brave Browser"
 launch_row Spotify "$(printf '\uf001')" "Spotify"
+launch_row Brave "$(printf '\uf0ac')" "Brave Browser"
 launch_row Vesktop "$(printf '\uf0e6')" "Vesktop"
 launch_row Xcode "$(printf '\uf0ad')" "Xcode"
 launch_row Monitor "$(printf '\uf201')" "Activity Monitor"
@@ -157,11 +157,11 @@ m_row() {
       click_script="$4"
 }
 
-m_row mpop_prev "$BACK" "Previous" \
+m_row mpop_prev "$(printf '\uf048')" "Previous" \
   "nowplaying-cli previous; NAME=music $CONFIG_DIR/plugins/music.sh; $CONFIG_DIR/plugins/music_popup.sh"
 m_row mpop_toggle "$(printf '\uf001')" "Play / pause" \
   "nowplaying-cli togglePlayPause; NAME=music $CONFIG_DIR/plugins/music.sh; $CONFIG_DIR/plugins/music_popup.sh"
-m_row mpop_next "$PLUS" "Next" \
+m_row mpop_next "$(printf '\uf051')" "Next" \
   "nowplaying-cli next; NAME=music $CONFIG_DIR/plugins/music.sh; $CONFIG_DIR/plugins/music_popup.sh"
 
 sketchybar --add item mpop_time popup.music \
@@ -172,19 +172,20 @@ sketchybar --add item mpop_time popup.music \
     label.padding_left=10 \
     script="$CONFIG_DIR/plugins/music_popup.sh" \
     click_script="$CONFIG_DIR/plugins/music_seek.sh" \
-    update_freq=2
+    update_freq=1
 
 sketchybar --add slider mpop_progress popup.music \
   --set mpop_progress slider.width=190 \
     slider.highlight_color="$BLUE" \
-    background.height=8 \
-    background.corner_radius=4 \
-    background.color="$GREY" \
+    slider.background.height=8 \
+    slider.background.corner_radius=4 \
+    slider.background.color="$GREY" \
+    background.drawing=off \
     background.padding_left=10 \
     background.padding_right=10 \
     script="$CONFIG_DIR/plugins/music_popup.sh" \
     click_script="$CONFIG_DIR/plugins/music_seek.sh" \
-    update_freq=2
+    update_freq=1
 
 # Right side stacks right-to-left in add order.
 # Control panel
