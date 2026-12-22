@@ -1,14 +1,30 @@
 // Now playing - Tokyo Night pixel card with a progress bar. Refreshes every 2s.
 
-export const command = `nowplaying-cli get title artist album duration elapsedTime playbackRate 2>/dev/null`;
+// Übersicht runs commands with a minimal PATH; brew tools need the prefix.
+// Position comes from the player itself when it exposes one (Spotify via
+// AppleScript), otherwise from the last elapsed time the player published.
+export const command = `
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+title=$(nowplaying-cli get title 2>/dev/null)
+artist=$(nowplaying-cli get artist 2>/dev/null)
+album=$(nowplaying-cli get album 2>/dev/null)
+dur=$(nowplaying-cli get duration 2>/dev/null)
+rate=$(nowplaying-cli get playbackRate 2>/dev/null)
+pos=""
+if pgrep -x Spotify >/dev/null 2>&1; then
+  pos=$(osascript -e 'tell application "Spotify" to player position' 2>/dev/null)
+fi
+[ -n "$pos" ] || pos=$(nowplaying-cli get elapsedTime 2>/dev/null)
+printf '%s\\n%s\\n%s\\n%s\\n%s\\n%s' "$title" "$artist" "$album" "$dur" "$pos" "$rate"
+`;
 
 export const refreshFrequency = 2000;
 
 export const className = `
   left: 24px;
   top: 48px;
-  width: 220px;
   z-index: 1;
+  width: 220px;
   padding: 10px 14px;
   font-family: 'Silkscreen', monospace;
   color: #c0caf5;
