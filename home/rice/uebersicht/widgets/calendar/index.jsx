@@ -6,6 +6,7 @@ export const className = `
   right: 24px;
   bottom: 56px;
   width: 210px;
+  z-index: 1;
   padding: 12px 14px;
   font-family: 'Silkscreen', monospace;
   color: #c0caf5;

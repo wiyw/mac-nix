@@ -8,6 +8,7 @@ export const className = `
   right: 24px;
   top: 48px;
   width: 160px;
+  z-index: 1;
   padding: 10px 14px;
   font-family: 'Silkscreen', monospace;
   color: #c0caf5;

@@ -20,6 +20,7 @@ export const className = `
   width: 100vw;
   height: 100vh;
   pointer-events: none;
+  z-index: 0;
   canvas {
     width: 100vw;
     height: 100vh;

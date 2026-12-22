@@ -15,6 +15,7 @@ export const className = `
   left: 24px;
   bottom: 56px;
   width: 150px;
+  z-index: 1;
   padding: 10px 14px;
   font-family: 'Silkscreen', monospace;
   color: #c0caf5;
