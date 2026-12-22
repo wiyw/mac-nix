@@ -340,6 +340,7 @@
     "com.valvesoftware.steamclean.plist",
     "io.github.vtanco.console.plist",
     "io.sideloadly.daemon.plist",
+    "org.nix-community.home.uebersicht.plist",
     "sh.brew.borders.plist",
     "sh.brew.sketchybar.plist"
   ],
