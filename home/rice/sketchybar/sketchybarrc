@@ -125,7 +125,9 @@ sketchybar --add item music left \
     icon.padding_right=3 \
     label.font="Silkscreen:Regular:11.0" \
     label.color="$FG_DIM" \
-    label.max_chars=48 \
+    label.width=150 \
+    label.scroll_duration=100 \
+    scroll_texts=on \
     script="$CONFIG_DIR/plugins/music.sh" \
     click_script="NAME=music BUTTON=clicked $CONFIG_DIR/plugins/music.sh" \
     update_freq=2
@@ -202,6 +204,17 @@ sketchybar --add item clock right \
     script="$CONFIG_DIR/plugins/clock.sh" \
     click_script="open -a Calendar" \
     update_freq=10
+
+# Weather
+sketchybar --add item weather right \
+  --set weather \
+    icon.drawing=off \
+    label.font="Silkscreen:Regular:10.0" \
+    label.color="$YELLOW" \
+    label.padding_right=10 \
+    script="$CONFIG_DIR/plugins/weather.sh" \
+    click_script="NAME=weather BUTTON=clicked $CONFIG_DIR/plugins/weather.sh" \
+    update_freq=900
 
 # Twinkling star
 sketchybar --add item twinkle right \
@@ -298,6 +311,7 @@ ctrl_row ctrl_bt "$BLUETOOTH" "$MENU bt" on "Bluetooth"
 ctrl_row ctrl_battery "$BATTERY" "$MENU battery" on "Battery"
 ctrl_row ctrl_cpu "$CHIP" "$MENU cpu" on "System"
 ctrl_row ctrl_focus "$MOON" "$MENU focus" on "Focus"
+ctrl_row ctrl_music "$(printf '\uf001')" "$MENU music" on "Music"
 ctrl_row ctrl_lock "$LOCK" "open -a /System/Library/CoreServices/ScreenSaverEngine.app" on "Lock screen"
 ctrl_row ctrl_sleep "$POWER" "pmset sleepnow" on "Sleep"
 
@@ -333,6 +347,13 @@ ctrl_row det_focus_toggle "$MOON" \
   "if shortcuts list 2>/dev/null | grep -qx 'Toggle Focus'; then shortcuts run 'Toggle Focus'; else open 'x-apple.systempreferences:com.apple.Focus-Settings.extension'; fi" off "Toggle Focus"
 ctrl_row det_focus_settings "$GEAR" \
   "open 'x-apple.systempreferences:com.apple.Focus-Settings.extension'; sketchybar --set control popup.drawing=off" off "Focus settings"
+
+ctrl_row det_music_toggle "$(printf '\uf001')" \
+  "nowplaying-cli togglePlayPause; NAME=music $CONFIG_DIR/plugins/music.sh" off "Play / pause"
+ctrl_row det_music_next "$PLUS" \
+  "nowplaying-cli next; NAME=music $CONFIG_DIR/plugins/music.sh" off "Next track"
+ctrl_row det_music_prev "$BACK" \
+  "nowplaying-cli previous; NAME=music $CONFIG_DIR/plugins/music.sh" off "Previous track"
 
 # Initial paint
 "$CONFIG_DIR/plugins/workspaces.sh"
