@@ -21,6 +21,9 @@
     "Library/Application Support/Übersicht/widgets/calendar".source = ./rice/uebersicht/widgets/calendar;
     "Library/Application Support/Übersicht/widgets/weather".source = ./rice/uebersicht/widgets/weather;
     "Library/Application Support/Übersicht/widgets/music".source = ./rice/uebersicht/widgets/music;
+    "Library/Application Support/Übersicht/widgets/clock".source = ./rice/uebersicht/widgets/clock;
+
+    ".config/fastfetch/config.jsonc".source = ./rice/fastfetch/config.jsonc;
 
     # Theme file only - enabling it is a one-time in-app toggle.
     "Library/Application Support/vesktop/themes/tokyo-night.theme.css".source = ./rice/vesktop/tokyo-night.theme.css;

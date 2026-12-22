@@ -81,6 +81,7 @@
     "aerospace": "managed: home/rice/aerospace",
     "browser-harness": "unmanaged: tool state",
     "configstore": "unmanaged: tool state",
+    "fastfetch": "managed: home/rice/fastfetch",
     "fex-emu": "unmanaged: app state",
     "fff-gpui": "managed: home/dotfiles/fff-gpui",
     "gh": "unmanaged: contains credentials, re-auth with `gh auth login`",

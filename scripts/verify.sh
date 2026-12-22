@@ -71,6 +71,9 @@ while IFS= read -r f; do
 done < <(jq -r '.brews | keys[]' migration-map.json)
 
 while IFS= read -r d; do
+  v=$(jq -r --arg d "$d" '.dotfiles[$d]' migration-map.json)
+  # "managed:" entries may not exist yet on a machine that has not switched.
+  case "$v" in managed:*) continue ;; esac
   jq -e --arg d "$d" '.config_entries | index($d)' inventory.json >/dev/null ||
     err "migration-map classifies a ~/.config entry that no longer exists: $d"
 done < <(jq -r '.dotfiles | keys[]' migration-map.json)

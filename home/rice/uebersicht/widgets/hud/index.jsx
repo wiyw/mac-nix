@@ -6,7 +6,9 @@ cpu=$(ps -A -o %cpu= | awk -v n=$(sysctl -n hw.ncpu) '{s+=$1} END {printf "%d", 
 free=$(memory_pressure 2>/dev/null | sed -n 's/.*free percentage: \\([0-9]*\\)%.*/\\1/p')
 mem=$((100 - \${free:-0}))
 bat=$(pmset -g batt | grep -oE '[0-9]+%' | head -1)
-printf 'cpu:%s mem:%s bat:%s' "$cpu" "$mem" "$bat"
+disk=$(df -h / | awk 'NR==2 {print $4}')
+up=$(uptime | awk -F'up ' '{print $2}' | cut -d, -f1 | tr -d ' ')
+printf 'cpu:%s mem:%s bat:%s disk:%s up:%s' "$cpu" "$mem" "$bat" "$disk" "$up"
 `;
 
 export const refreshFrequency = 5000;
