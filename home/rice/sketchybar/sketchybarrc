@@ -171,6 +171,7 @@ sketchybar --add item mpop_time popup.music \
     label.color="$FG_DIM" \
     label.padding_left=10 \
     script="$CONFIG_DIR/plugins/music_popup.sh" \
+    click_script="$CONFIG_DIR/plugins/music_seek.sh" \
     update_freq=2
 
 sketchybar --add slider mpop_progress popup.music \
@@ -182,6 +183,7 @@ sketchybar --add slider mpop_progress popup.music \
     background.padding_left=10 \
     background.padding_right=10 \
     script="$CONFIG_DIR/plugins/music_popup.sh" \
+    click_script="$CONFIG_DIR/plugins/music_seek.sh" \
     update_freq=2
 
 # Right side stacks right-to-left in add order.
