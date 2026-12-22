@@ -415,6 +415,7 @@ NAME=battery "$CONFIG_DIR/plugins/battery.sh"
 NAME=wifi "$CONFIG_DIR/plugins/wifi.sh"
 NAME=volume "$CONFIG_DIR/plugins/volume.sh"
 NAME=twinkle "$CONFIG_DIR/plugins/twinkle.sh"
+rm -f "${TMPDIR:-/tmp}/sketchybar_music_label"
 NAME=music "$CONFIG_DIR/plugins/music.sh"
 
 sketchybar --update
