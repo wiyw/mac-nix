@@ -1,0 +1,57 @@
+{ pkgs, ... }:
+{
+  home.packages = with pkgs; [
+    aerospace
+    aria2
+    automake
+    bash
+    bat
+    bun
+    cmake
+    cowsay
+    delta
+    dpkg
+    eza
+    exiftool
+    fastfetch
+    fd
+    fluidsynth
+    gh
+    ghidra
+    git
+    glslang
+    gnumake
+    go
+    htop
+    idevicerestore
+    ideviceinstaller
+    jq
+    lazygit
+    meson
+    nasm
+    ncdu
+    neovim
+    nodejs
+    pipx
+    pnpm
+    python3
+    rustup
+    shellcheck
+    spicetify-cli
+    sshpass
+    swiftlint
+    tesseract
+    tmux
+    ttyd
+    unzip
+    uv
+    vhs
+    vips
+    wget
+    winetricks
+    xcodegen
+    yasm
+    yt-dlp
+    zip
+  ];
+}

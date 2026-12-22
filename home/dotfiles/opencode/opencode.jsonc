@@ -1,0 +1,126 @@
+{
+  "$schema": "https://opencode.ai",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "small_model": "opencode/tinsel-alpha-free",
+  "autoupdate": false,
+  "agent": {
+    "plan": {
+      "model": "opencode/subq-savant-1.4-free"
+    },
+    "build": {
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    "explore": {
+      "model": "opencode/tinsel-alpha-free"
+    }
+  },
+  "provider": {
+    "opencode": {
+      "blacklist": [
+        "big-pickle"
+      ],
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "name": "1. DeepSeek V4.1 Flash Free (Best Overall Coding)"
+        },
+        "subq-savant-1.4-free": {
+          "name": "2. SubQ Savant 1.4 Free (4M | Deep Repo Context)"
+        },
+        "tinsel-alpha-free": {
+          "name": "3. Tinsel Alpha Free (1M | Fast Edits & Tools)"
+        },
+        "seaglass-alpha-free": {
+          "name": "4. Seaglass Alpha Free (1M | Cache Heavy)"
+        },
+        "tidepool-alpha-free": {
+          "name": "5. Tidepool Alpha Free (1M | Seaglass Backup)"
+        },
+        "mimo-v2.6-flash-free": {
+          "name": "6. MiMo V2.6 Flash Free (High-Volume Fallback)"
+        },
+        "hy4-flash-free": {
+          "name": "7. Hy4 Flash Free (Zero-Retention Privacy)"
+        },
+        "nemotron-3.5-super-vl-free": {
+          "name": "8. Nemotron 3.5 Super VL Free (1M | Vision/Docs)"
+        },
+        "iceman-free": {
+          "name": "9a. Iceman Free (Last Resort)"
+        },
+        "flint-40b-free": {
+          "name": "9b. Flint 40B Free (Last Resort)"
+        },
+        "nemotron-3.5-lightning-free": {
+          "name": "9c. Nemotron 3.5 Lightning Free (Last Resort)"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "horizon-ctl": {
+      "type": "local",
+      "command": [
+        "/Applications/Horizon.app/Contents/MacOS/horizon-launcher",
+        "mcp"
+      ]
+    },
+    "zword": {
+      "type": "local",
+      "command": [
+        "/Users/greyson/.cargo/bin/zword-mcp",
+        "--store",
+        "/Users/greyson/Projects/research/jb-research/.zword",
+        "--import-root",
+        "/Users/greyson/Projects/research/jb-research/27.0.1",
+        "--import-root",
+        "/Users/greyson/Projects/research/jb-research/27.2",
+        "--tools",
+        "compact"
+      ]
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    },
+    "firecrawl": {
+      "type": "remote",
+      "url": "https://mcp.firecrawl.dev/v2/mcp"
+    },
+    "exa": {
+      "type": "remote",
+      "url": "https://mcp.exa.ai/mcp"
+    },
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp"
+    },
+    "grep": {
+      "type": "remote",
+      "url": "https://mcp.grep.app"
+    },
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_TOKEN}"
+      },
+      "oauth": false
+    }
+  }
+}
