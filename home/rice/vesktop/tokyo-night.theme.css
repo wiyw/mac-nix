@@ -2,46 +2,67 @@
  * Tokyo Night for Vesktop / Vencord
  * Enable in Vesktop Settings -> Themes (or paste into QuickCSS).
  */
-:root {
-  --tn-bg: #1a1b26;
-  --tn-bg-dark: #16161e;
-  --tn-bg-deep: #101014;
-  --tn-fg: #c0caf5;
-  --tn-fg-dim: #a9b1d6;
-  --tn-blue: #7aa2f7;
-  --tn-purple: #bb9af7;
-  --tn-cyan: #7dcfff;
-  --tn-green: #9ece6a;
-  --tn-yellow: #e0af68;
-  --tn-red: #f7768e;
-  --tn-grey: #414868;
-}
+:root,
+html,
+body,
+.theme-dark,
+.theme-darker {
+  color-scheme: dark;
 
-.theme-dark {
-  --background-primary: var(--tn-bg);
-  --background-secondary: var(--tn-bg-dark);
-  --background-secondary-alt: var(--tn-bg-deep);
-  --background-tertiary: var(--tn-bg-dark);
-  --background-floating: var(--tn-bg-dark);
-  --background-modifier-hover: rgba(122, 162, 247, 0.12);
-  --background-modifier-active: rgba(122, 162, 247, 0.2);
-  --background-modifier-selected: rgba(122, 162, 247, 0.22);
+  /* --- legacy Discord variables --- */
+  --background-primary: #1a1b26 !important;
+  --background-secondary: #16161e !important;
+  --background-secondary-alt: #101014 !important;
+  --background-tertiary: #16161e !important;
+  --background-accent: #414868 !important;
+  --background-floating: #16161e !important;
+  --background-modifier-hover: rgba(122, 162, 247, 0.12) !important;
+  --background-modifier-active: rgba(122, 162, 247, 0.2) !important;
+  --background-modifier-selected: rgba(122, 162, 247, 0.22) !important;
+  --background-modifier-accent: rgba(122, 162, 247, 0.15) !important;
 
-  --text-normal: var(--tn-fg);
-  --text-muted: var(--tn-fg-dim);
-  --text-link: var(--tn-cyan);
-  --header-primary: var(--tn-fg);
-  --header-secondary: var(--tn-fg-dim);
+  --text-normal: #c0caf5 !important;
+  --text-muted: #a9b1d6 !important;
+  --text-link: #7dcfff !important;
+  --header-primary: #c0caf5 !important;
+  --header-secondary: #a9b1d6 !important;
+  --interactive-normal: #a9b1d6 !important;
+  --interactive-hover: #c0caf5 !important;
+  --interactive-active: #ffffff !important;
+  --interactive-muted: #414868 !important;
 
-  --interactive-normal: var(--tn-fg-dim);
-  --interactive-hover: var(--tn-fg);
-  --interactive-active: #ffffff;
+  --brand-experiment: #7aa2f7 !important;
+  --channeltextarea-background: #16161e !important;
+  --scrollbar-thin-thumb: #414868 !important;
+  --scrollbar-auto-thumb: #414868 !important;
+  --scrollbar-auto-track: #16161e !important;
+  --input-background: #101014 !important;
+  --modal-background: #1a1b26 !important;
+  --modal-footer-background: #16161e !important;
+  --deprecated-card-bg: #16161e !important;
+  --deprecated-store-bg: #1a1b26 !important;
 
-  --brand-experiment: var(--tn-blue);
-  --brand-experiment-560: var(--tn-purple);
+  /* --- modern Discord surface variables --- */
+  --bg-base-primary: #1a1b26 !important;
+  --bg-base-secondary: #16161e !important;
+  --bg-base-tertiary: #101014 !important;
+  --bg-surface-raised: #16161e !important;
+  --bg-surface-overlay: #101014 !important;
+  --background-base-lowest: #101014 !important;
+  --background-base-low: #16161e !important;
+  --background-base-lower: #16161e !important;
+  --background-surface-high: #1a1b26 !important;
+  --background-surface-higher: #1a1b26 !important;
+  --background-surface-highest: #1a1b26 !important;
 
-  --channeltextarea-background: var(--tn-bg-dark);
-  --scrollbar-thin-thumb: var(--tn-grey);
-  --scrollbar-auto-thumb: var(--tn-grey);
-  --scrollbar-auto-track: var(--tn-bg-dark);
+  --text-default: #c0caf5 !important;
+  --text-strong: #ffffff !important;
+  --text-subtle: #a9b1d6 !important;
+  --interactive-text-default: #a9b1d6 !important;
+  --interactive-text-hover: #c0caf5 !important;
+  --interactive-text-active: #ffffff !important;
+
+  --brand-360: #7aa2f7 !important;
+  --brand-500: #7aa2f7 !important;
+  --blurple-50: #bb9af7 !important;
 }
