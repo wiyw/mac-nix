@@ -109,7 +109,6 @@
     "macpacker",
     "macusb",
     "modrinth",
-    "muro",
     "musescore",
     "mx-power-gadget",
     "ngrok",
@@ -223,7 +222,6 @@
     "macUSB",
     "Mario Kart World",
     "Modrinth App",
-    "Muro",
     "MuseScore 4",
     "Mx Power Gadget",
     "Nix Apps",
@@ -345,7 +343,6 @@
   "login_items": [
     "/Applications/Google Drive.app",
     "/Applications/AudioPriorityBar.app",
-    "/Applications/Muro.app",
     "/Applications/Spacify.app",
     "/Applications/Glimmik.app",
     "/Applications/OrbStack.app",

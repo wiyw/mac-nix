@@ -75,7 +75,6 @@
         { app = "/Applications/Notability.app"; }
         { app = "/System/Applications/System Settings.app"; }
         { app = "/Applications/Highball.app"; }
-        { app = "/Applications/Muro.app"; }
         { app = "/Applications/Rex.app"; }
         { app = "/Applications/Zed.app"; }
         { app = "/Applications/Console.app"; }

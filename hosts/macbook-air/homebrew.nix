@@ -81,7 +81,6 @@
       "macpacker"
       "macusb"
       "modrinth"
-      "muro"
       "musescore"
       "mx-power-gadget"
       "ngrok"

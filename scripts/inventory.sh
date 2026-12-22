@@ -26,7 +26,7 @@ home_dotfiles=$(
 
 login_items=$(
   osascript -e 'tell application "System Events" to get the path of every login item' 2>/dev/null |
-    tr ',' '\n' | sed 's/^ *//' | json_list
+    tr ',' '\n' | sed 's/^ *//' | grep -v '^missing value$' | json_list
 )
 
 launch_agents=$(ls "$HOME/Library/LaunchAgents" 2>/dev/null | json_list)
