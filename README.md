@@ -1,5 +1,7 @@
 # mac-nix
 
+![mac-nix](docs/screenshots/cover.png)
+
 Declarative macOS setup for one machine - a MacBook Air (Apple Silicon,
 macOS 27.3, user `greyson`) - with nix-darwin, home-manager and
 nix-homebrew, wearing a **Tokyo Night "Deep Space"** rice.
