@@ -13,10 +13,24 @@ bar_hidden() {
   sketchybar --query bar 2>/dev/null | grep -A30 '"hidden"' | grep -o '"hidden": "[a-z]*"' | head -1 | grep -o '[a-z]*"$' | tr -d '"'
 }
 
+# Show/hide the native menu bar (applies immediately, no logout).
+native_menu() {
+  case "$1" in
+    on) osascript -e 'tell application "System Events" to set autohide menu bar of dock preferences to false' >/dev/null 2>&1 || true ;;
+    off) osascript -e 'tell application "System Events" to set autohide menu bar of dock preferences to true' >/dev/null 2>&1 || true ;;
+  esac
+}
+
 bar() {
   case "${1:-toggle}" in
-    on) sketchybar --bar hidden=off ;;
-    off) sketchybar --bar hidden=on ;;
+    on)
+      sketchybar --bar hidden=off
+      native_menu off
+      ;;
+    off)
+      sketchybar --bar hidden=on
+      native_menu on
+      ;;
     toggle) [ "$(bar_hidden)" = "on" ] && bar on || bar off ;;
   esac
 }

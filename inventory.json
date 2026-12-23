@@ -290,6 +290,7 @@
     "raycast",
     "rex",
     "rizin",
+    "safari",
     "sketchybar",
     "spicetify",
     "starship.toml",
@@ -383,6 +384,7 @@
     "palera1n",
     "python3.11",
     "python3.13",
+    "rice",
     "spotdl"
   ],
   "pipx_tools": [

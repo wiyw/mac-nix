@@ -38,14 +38,48 @@ sketchybar --bar \
 
 sketchybar --add event aerospace_workspace_change
 
-# Moon sigil
+# Moon sigil - click (or opt /) shows the keybinding cheat sheet
 sketchybar --add item moon left \
   --set moon icon="$MOON" \
     icon.font="FiraCode Nerd Font:Regular:15.0" \
     icon.color="$PURPLE" \
     label.drawing=off \
     background.drawing=off \
-    padding_right=8
+    padding_right=8 \
+    popup.background.color="$BG_DARK" \
+    popup.background.corner_radius=8 \
+    popup.background.border_width=1 \
+    popup.background.border_color="$BAR_BORDER" \
+    popup.y_offset=6 \
+    popup.align=left \
+    popup.drawing=off \
+    click_script="sketchybar --set moon popup.drawing=toggle" \
+    script="$CONFIG_DIR/plugins/popup_close.sh" \
+  --subscribe moon front_app_switched
+
+help_row() {
+  sketchybar --add item "$1" popup.moon \
+    --set "$1" icon.drawing=off \
+      label="$2" \
+      label.font="Silkscreen:Regular:10.0" \
+      label.color="$FG" \
+      label.padding_left=12 \
+      label.padding_right=12 \
+      width=240 \
+      background.height=22 \
+      background.drawing=off
+}
+
+help_row help_focus "opt h j k l    focus window"
+help_row help_move "opt shift h j k l    move window"
+help_row help_ws "opt 1-6    workspace"
+help_row help_send "opt shift 1-6    send window"
+help_row help_layout "opt ,    accordion layout"
+help_row help_resize "opt - / =    resize"
+help_row help_back "opt tab    last workspace"
+help_row help_quiet "opt shift q    quiet mode"
+help_row help_service "opt shift ;    service mode"
+help_row help_help "opt /    this help"
 
 # AeroSpace workspaces
 for sid in 1 2 3 4 5 6; do
