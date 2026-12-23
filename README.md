@@ -107,6 +107,14 @@ Design notes and the full spec live in [`design.md`](design.md).
 | Discord | Vesktop/Vencord theme | `home/rice/vesktop/` |
 | Lock screen | custom `Deep Space.saver` | `home/rice/screensaver/` |
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![cheat sheet](docs/screenshots/bar-cheatsheet.png) | ![control panel](docs/screenshots/control-panel.png) |
+| ![launcher](docs/screenshots/launcher.png) | ![menu bar apps](docs/screenshots/menu-bar-apps.png) |
+| ![music popup](docs/screenshots/music-popup.png) | ![bar right side](docs/screenshots/bar-right.png) |
+
 Bar, in one line: moon sigil, AeroSpace workspaces, front app, rocket
 launcher and a scrolling now-playing on the left; a weather readout, the
 `ALL` menu (every third-party menu bar app), control panel, volume,
