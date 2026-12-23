@@ -111,6 +111,8 @@ Design notes and the full spec live in [`design.md`](design.md).
 
 ## Screenshots
 
+![desktop](docs/screenshots/desktop.png)
+
 | | |
 | --- | --- |
 | ![cheat sheet](docs/screenshots/bar-cheatsheet.png) | ![control panel](docs/screenshots/control-panel.png) |
