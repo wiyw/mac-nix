@@ -14,7 +14,20 @@
 | `⌥ 1` .. `⌥ 6` | switch workspace |
 | `⌥ shift 1` .. `⌥ shift 6` | move window to workspace |
 | `⌥ tab` | back-and-forth between workspaces |
+| `⌥ shift q` | quiet mode (window-management keys off; `esc` returns) |
 | `⌥ shift ;` then `r` / `esc` | service mode: reload config / leave |
+
+## Rice control
+
+`rice` turns the rice on/off without quitting anything:
+
+| Command | Effect |
+| --- | --- |
+| `rice off` / `rice on` | hide/show the bar, quiet mode, borders off/on |
+| `rice bar on\|off\|toggle` | SketchyBar visibility only |
+| `rice wm on\|off` | AeroSpace main/quiet mode only |
+| `rice borders on\|off` | JankyBorders width only |
+| `rice status` | current state |
 
 ## Menu bar (SketchyBar)
 

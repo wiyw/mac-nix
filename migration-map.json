@@ -101,13 +101,13 @@
     "spicetify": "managed: home/dotfiles/spicetify",
     "starship.toml": "managed: home-manager programs.starship",
     "zed": "managed: home/dotfiles/zed (settings, keymap, tasks)",
-    "safari": "managed: home/rice/safari"
+    "safari": "managed: home/rice/safari",
+    "rex": "unmanaged: app state"
   },
   "launch_agents": {
     "ch.origaming.appleblox.roblox-updater.plist": "unmanaged: installed by AppleBlox",
     "com.valvesoftware.steamclean.plist": "unmanaged: installed by Steam",
     "io.github.vtanco.console.plist": "unmanaged: installed by Console",
-    "io.sideloadly.daemon.plist": "unmanaged: installed by Sideloadly",
     "sh.brew.borders.plist": "unmanaged: leftover plist after borders was uninstalled",
     "sh.brew.sketchybar.plist": "brew: Homebrew service for sketchybar",
     "org.nix-community.home.uebersicht.plist": "hm: home-manager launchd agent for Übersicht"

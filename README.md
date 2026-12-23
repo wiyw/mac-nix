@@ -130,6 +130,8 @@ big pixel clock.
 - **Wallpapers**: `python3 scripts/gen-lockscreen.py <seed> <out.png>`, or
   cycle the ones in `wallpapers/` from System Settings.
 - **Keybindings**: `home/rice/aerospace/aerospace.toml`.
+- **Turn the rice off/on**: `rice off` / `rice on` (bar hidden, quiet mode,
+  borders off) - no app is quit; see `docs/keybindings.md`.
 
 ## Verification
 

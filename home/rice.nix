@@ -9,6 +9,8 @@
   };
 
   home.file = {
+    # rice on/off/status - control the rice without quitting anything
+    ".local/bin/rice".source = ./rice/rice.sh;
     # Ghostty and Rex both read this.
     ".config/ghostty/config".source = ./rice/ghostty/config;
 

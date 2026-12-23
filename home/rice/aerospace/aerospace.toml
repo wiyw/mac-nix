@@ -66,7 +66,12 @@ alt-shift-6 = 'move-node-to-workspace 6'
 
 alt-tab = 'workspace-back-and-forth'
 alt-shift-semicolon = 'mode service'
+# Toggle the rice's window management off/on without quitting AeroSpace
+alt-shift-q = 'mode quiet'
 
 [mode.service.binding]
 esc = ['mode main']
 r = ['reload-config', 'mode main']
+
+[mode.quiet.binding]
+esc = 'mode main'

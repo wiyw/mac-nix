@@ -288,6 +288,7 @@
     "nxlaunch",
     "opencode",
     "raycast",
+    "rex",
     "rizin",
     "sketchybar",
     "spicetify",
@@ -320,6 +321,7 @@
     ".spotdl",
     ".ssh",
     ".swiftpm",
+    ".terminfo",
     ".unoq-automount.sh",
     ".vphone",
     ".xodus",
@@ -345,7 +347,6 @@
     "ch.origaming.appleblox.roblox-updater.plist",
     "com.valvesoftware.steamclean.plist",
     "io.github.vtanco.console.plist",
-    "io.sideloadly.daemon.plist",
     "org.nix-community.home.uebersicht.plist",
     "sh.brew.borders.plist",
     "sh.brew.sketchybar.plist"
